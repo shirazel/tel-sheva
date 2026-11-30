@@ -510,6 +510,12 @@ button.wheel{border:0;cursor:pointer;font-family:'Heebo',sans-serif}
 .pad{position:relative;height:100%;display:flex;flex-direction:column;background:linear-gradient(135deg,#CFE8FA,#EEF9FC)}
 .padhd{display:flex;align-items:center;gap:12px;padding:14px 28px;background:rgba(255,255,255,.75);backdrop-filter:blur(6px)}
 .padttl{font-size:32px;color:var(--deep)}
+.padscore{display:none;align-items:center;gap:10px;padding:10px 28px;overflow-x:auto;background:rgba(255,255,255,.55);flex:0 0 auto}
+.padscore:not(:empty){display:flex}
+.psctl{font-size:22px;color:var(--deep);flex:0 0 auto;margin-inline-end:4px}
+.psc{flex:0 0 auto;display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #D9E4EA;border-radius:999px;padding:4px 6px 4px 16px;font-size:21px;font-weight:700;color:var(--deep);padding-inline-start:16px;padding-inline-end:6px}
+.psc em{font-style:normal;background:#FFC83D;color:#5A4300;font-weight:800;border-radius:999px;padding:2px 12px;min-width:44px;text-align:center}
+.psc.psc1{border-color:#FFC83D;box-shadow:0 2px 8px rgba(255,200,61,.5)}
 .padsp{flex:1}
 .padbtn{background:#E2448F;color:#fff;border:0;border-radius:999px;font:700 22px 'Heebo',sans-serif;padding:9px 26px;cursor:pointer}
 .padbtn:disabled{opacity:.6}
@@ -1149,7 +1155,7 @@ function padLoad(){if(!IDEAS_API){if(padTries++<20)setTimeout(padLoad,700);else 
 function padMsg(t){const b=document.querySelector('.padbody');if(b)b.innerHTML=`<div class="padempty">${esc(t)}</div>`}
 function padHTML(){return `<div class="pad"><div class="padhd"><b class="padttl">תוצרי השיעור</b><span class="padsp"></span>
   <button class="padico padpdf" type="button" title="הורדה כ-PDF">${IC.pdf}</button><button class="padico padplay" type="button" title="הקרנה">${IC.play}</button><button class="padico padfull" type="button" title="מסך מלא">${document.fullscreenElement?IC.shrink:IC.full}</button><button class="padico padgear" type="button" title="עריכת הלוח">${IC.gear}</button><button class="padico padlock" type="button" title="כניסת עורכת">${IC.gear}</button></div>
-  <div class="padbody"><div class="padempty">טוען את הלוח...</div></div><button class="padfab padadd" type="button" title="פוסט חדש" aria-label="פוסט חדש"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button><div class="padshow"></div><div class="padov"></div></div>`}
+  <div class="padscore"></div><div class="padbody"><div class="padempty">טוען את הלוח...</div></div><button class="padfab padadd" type="button" title="פוסט חדש" aria-label="פוסט חדש"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button><div class="padshow"></div><div class="padov"></div></div>`}
 const PAD_MAX_FILE=20*1024*1024;
 const driveView=id=>'https://drive.google.com/file/d/'+encodeURIComponent(id)+'/view';
 const drivePlay=id=>'https://drive.google.com/uc?export=download&id='+encodeURIComponent(id);
@@ -1196,9 +1202,17 @@ function padCard(p){const likes=(PAD.likes[p.id]||[]),liked=likes.includes(PAD_C
    <div class="pcb">${p.title?`<b class="pct">${esc(p.title)}</b>`:''}${p.text?`<p class="pctx">${nl2br(p.text)}</p>`:''}${padLinkHTML(p)}${padFileHTML(p)}<span class="pcw">${esc(p.name)}</span></div>
    <div class="pcf"><button class="pclike${liked?' on':''}" type="button">${IC.heart}<span>${likes.length||''}</span></button><button class="pccm" type="button">${IC.bubble}<span>${cms.length||''}</span></button><span class="padsp"></span>${can?`<button class="pcedit" type="button" title="עריכה">${IC.pen}</button><button class="pcdel" type="button" title="מחיקה">${IC.bin}</button>`:''}</div>
    ${open?`<div class="pccs">${cms.map(c=>`<div class="pcc"><b>${esc(c.name)}</b> ${nl2br(c.text)}</div>`).join('')}<div class="pccf"><input class="pccn" maxlength="40" placeholder="שם" value="${esc(lsGet('ideaName',''))}"><input class="pcct" maxlength="500" placeholder="כתבו תגובה..."><button class="pccs-send" type="button">שליחה</button></div></div>`:''}</article>`}
+/* נקודות: 10 נקודות לכל פוסט שמעלים ללוח, לפי השם שנכתב בפוסט */
+const PAD_PTS=10;
+function padPoints(root){const el=root.querySelector('.padscore');if(!el)return;const m=new Map();
+  PAD.posts.forEach(p=>{const n=String(p.name||'').replace(/\s+/g,' ').trim();if(n)m.set(n,(m.get(n)||0)+PAD_PTS)});
+  const L=[...m].sort((a,b)=>b[1]-a[1]);
+  el.innerHTML=L.length?`<b class="psctl">נקודות</b>`+L.map(([n,v],i)=>`<span class="psc${i===0?' psc1':''}"><span>${esc(n)}</span><em>${v}</em></span>`).join(''):'';
+  el.style.display=L.length?'':'none'}
 function padRender(){const root=document.querySelector('.pad');if(!root||!PAD)return;const S=PAD.settings||{};
   root.style.background=padBg(S.bg);root.classList.toggle('dark',S.bg==='navy'||/^https?:/.test(S.bg||''));
   root.querySelector('.padttl').textContent=S.title||'תוצרי השיעור';root.querySelector('.padgear').style.display=padIsEditor()?'':'none';root.querySelector('.padpdf').style.display=padIsEditor()?'':'none';root.querySelector('.padlock').style.display=padIsEditor()?'none':'';
+  padPoints(root);
   const posts=PAD.posts.slice().reverse(),body=root.querySelector('.padbody');
   const keep=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.pccf');if(keep||padDragId||root.querySelector('.pcask'))return;
   if(S.layout==='shelves'&&(S.shelves||[]).length){const shelves=S.shelves.slice();const other=posts.filter(p=>!shelves.includes(p.shelf));
