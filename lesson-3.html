@@ -515,6 +515,27 @@ button.wheel{border:0;cursor:pointer;font-family:'Heebo',sans-serif}
 .psctl{font-size:22px;color:var(--deep);flex:0 0 auto;margin-inline-end:4px}
 .psc{flex:0 0 auto;display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #D9E4EA;border-radius:999px;padding:4px 6px 4px 16px;font-size:21px;font-weight:700;color:var(--deep);padding-inline-start:16px;padding-inline-end:6px}
 .psc em{font-style:normal;background:#FFC83D;color:#5A4300;font-weight:800;border-radius:999px;padding:2px 12px;min-width:44px;text-align:center}
+.pwinbtn{flex:0 0 auto;font:700 20px 'Heebo',sans-serif;border:0;border-radius:999px;background:var(--deep);color:#fff;padding:7px 22px;cursor:pointer}
+.pwin{display:flex;flex-direction:column;align-items:center;gap:14px;min-width:620px;padding:10px 20px;animation:pwinIn .5s ease}
+@keyframes pwinIn{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.pwint{font-size:46px;color:var(--deep)}
+.pwinr{width:100%;display:flex;align-items:center;gap:18px;background:#fff;border:3px solid #D9E4EA;border-radius:22px;padding:14px 22px}
+.pwinp{flex:0 0 auto;font-size:22px;font-weight:800;border-radius:999px;padding:4px 18px;background:#D9E4EA;color:var(--deep)}
+.pwinn{flex:1;font-size:30px;color:var(--deep);text-align:right}
+.pwinr em{font-style:normal;font-size:24px;font-weight:800;color:#5A4300;background:#FFC83D;border-radius:999px;padding:4px 16px}
+.pwin1{border-color:#FFC83D;box-shadow:0 6px 18px rgba(255,200,61,.55)}
+.pwin1 .pwinp{background:#FFC83D;color:#5A4300}
+.pwin1 .pwinn{font-size:40px}
+.pwinc{font-size:24px;font-weight:700;color:var(--muted)}
+.pwinx{font:700 20px 'Heebo',sans-serif;border:2px solid #D9E4EA;border-radius:999px;background:#fff;color:var(--deep);padding:6px 26px;cursor:pointer}
+.psumbtn{flex:0 0 auto;font:700 20px 'Heebo',sans-serif;border:2px solid var(--deep);border-radius:999px;background:#fff;color:var(--deep);padding:5px 20px;cursor:pointer}
+.psum{display:flex;flex-direction:column;align-items:center;gap:14px;min-width:620px;padding:10px 20px}
+.psumw{width:100%;max-height:520px;overflow-y:auto;border:2px solid #D9E4EA;border-radius:16px}
+.psum table{width:100%;border-collapse:collapse;font-size:24px;color:var(--deep)}
+.psum th,.psum td{padding:9px 18px;text-align:right;border-bottom:1px solid #E3ECF1}
+.psum th{position:sticky;top:0;background:var(--deep);color:#fff;font-weight:700}
+.psum td:nth-child(1),.psum td:nth-child(3),.psum td:nth-child(4),.psum th:nth-child(1),.psum th:nth-child(3),.psum th:nth-child(4){text-align:center;width:120px}
+.psum tfoot td{font-weight:800;background:#FFF4D1;border-bottom:0;position:sticky;bottom:0}
 .psc.psc1{border-color:#FFC83D;box-shadow:0 2px 8px rgba(255,200,61,.5)}
 .padsp{flex:1}
 .padbtn{background:#E2448F;color:#fff;border:0;border-radius:999px;font:700 22px 'Heebo',sans-serif;padding:9px 26px;cursor:pointer}
@@ -1207,8 +1228,14 @@ const PAD_PTS=10;
 function padPoints(root){const el=root.querySelector('.padscore');if(!el)return;const m=new Map();
   PAD.posts.forEach(p=>{const n=String(p.name||'').replace(/\s+/g,' ').trim();if(n)m.set(n,(m.get(n)||0)+PAD_PTS)});
   const L=[...m].sort((a,b)=>b[1]-a[1]);
-  el.innerHTML=L.length?`<b class="psctl">נקודות</b>`+L.map(([n,v],i)=>`<span class="psc${i===0?' psc1':''}"><span>${esc(n)}</span><em>${v}</em></span>`).join(''):'';
-  el.style.display=L.length?'':'none'}
+  el.innerHTML=L.length?`<b class="psctl">נקודות</b>`+L.map(([n,v],i)=>`<span class="psc${i===0?' psc1':''}"><span>${esc(n)}</span><em>${v}</em></span>`).join('')+`<span class="padsp"></span><button type="button" class="pwinbtn">הכרזת הזוכים</button>${padIsEditor()?'<button type="button" class="psumbtn">טבלת סיכום</button>':''}`:'';
+  el.style.display=L.length?'':'none';PAD_RANK=L}
+let PAD_RANK=[];
+function padSummary(){if(!padIsEditor()||!PAD_RANK.length)return;const tot=PAD_RANK.reduce((x,r)=>x+r[1],0);
+  padOverlay(`<div class="psum"><b class="pwint">טבלת סיכום</b><div class="psumw"><table><thead><tr><th>#</th><th>שם</th><th>תוצרים</th><th>נקודות</th></tr></thead><tbody>${PAD_RANK.map(([n,v],i)=>`<tr><td>${i+1}</td><td>${esc(n)}</td><td>${v/PAD_PTS}</td><td>${v}</td></tr>`).join('')}</tbody><tfoot><tr><td></td><td>סך הכול: ${PAD_RANK.length} משתתפים</td><td>${tot/PAD_PTS}</td><td>${tot}</td></tr></tfoot></table></div><button type="button" class="pwinx">סגירה</button></div>`)}
+function padWinners(){const vals=[...new Set(PAD_RANK.map(x=>x[1]))].slice(0,3);if(!vals.length)return;
+  const pl=['מקום ראשון','מקום שני','מקום שלישי'];
+  padOverlay(`<div class="pwin"><b class="pwint">הזוכים שלנו</b>${vals.map((v,i)=>`<div class="pwinr pwin${i+1}"><span class="pwinp">${pl[i]}</span><b class="pwinn">${PAD_RANK.filter(x=>x[1]===v).map(x=>esc(x[0])).join(', ')}</b><em>${v} נקודות</em></div>`).join('')}<div class="pwinc">כל הכבוד לכל מי שהעלה תוצר!</div><button type="button" class="pwinx">סגירה</button></div>`)}
 function padRender(){const root=document.querySelector('.pad');if(!root||!PAD)return;const S=PAD.settings||{};
   root.style.background=padBg(S.bg);root.classList.toggle('dark',S.bg==='navy'||/^https?:/.test(S.bg||''));
   root.querySelector('.padttl').textContent=S.title||'תוצרי השיעור';root.querySelector('.padgear').style.display=padIsEditor()?'':'none';root.querySelector('.padpdf').style.display=padIsEditor()?'':'none';root.querySelector('.padlock').style.display=padIsEditor()?'none':'';
@@ -1325,6 +1352,9 @@ function padClick(e){const t=e.target;const card=t.closest('.pc');const id=card&
   if(t.closest('.psh-prev'))return padShowGo(-1);
   if(t.closest('.psh-auto'))return padShowAuto();
   if(t.closest('.padfull'))return padFull();
+  if(t.closest('.pwinbtn'))return padWinners();
+  if(t.closest('.psumbtn'))return padSummary();
+  if(t.closest('.pwinx'))return padClose();
   if(t.closest('.padgear'))return padSettingsForm();
   if(t.closest('.padlock'))return padLogin();
   if(t.closest('.pf-cancel'))return padClose();
