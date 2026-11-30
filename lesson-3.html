@@ -510,7 +510,7 @@ button.wheel{border:0;cursor:pointer;font-family:'Heebo',sans-serif}
 .pad{position:relative;height:100%;display:flex;flex-direction:column;background:linear-gradient(135deg,#CFE8FA,#EEF9FC)}
 .padhd{display:flex;align-items:center;gap:12px;padding:14px 28px;background:rgba(255,255,255,.75);backdrop-filter:blur(6px)}
 .padttl{font-size:32px;color:var(--deep)}
-.padscore{display:none;align-items:center;gap:10px;padding:10px 28px;overflow-x:auto;background:rgba(255,255,255,.55);flex:0 0 auto}
+.padscore{display:none;align-items:center;flex-wrap:wrap;gap:8px 10px;padding:10px 28px;max-height:110px;overflow-y:auto;overflow-x:hidden;background:rgba(255,255,255,.55);flex:0 0 auto}
 .padscore:not(:empty){display:flex}
 .psctl{font-size:22px;color:var(--deep);flex:0 0 auto;margin-inline-end:4px}
 .psc{flex:0 0 auto;display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #D9E4EA;border-radius:999px;padding:4px 6px 4px 16px;font-size:21px;font-weight:700;color:var(--deep);padding-inline-start:16px;padding-inline-end:6px}
@@ -536,6 +536,11 @@ button.wheel{border:0;cursor:pointer;font-family:'Heebo',sans-serif}
 .psum th{position:sticky;top:0;background:var(--deep);color:#fff;font-weight:700}
 .psum td:nth-child(1),.psum td:nth-child(3),.psum td:nth-child(4),.psum th:nth-child(1),.psum th:nth-child(3),.psum th:nth-child(4){text-align:center;width:120px}
 .psum tfoot td{font-weight:800;background:#FFF4D1;border-bottom:0;position:sticky;bottom:0}
+.padscore{gap:6px 8px;padding:5px 28px;max-height:40px;overflow:hidden}
+.padscore .psctl{font-size:17px}
+.padscore .psc{font-size:15px;gap:6px;border-width:1px;padding:1px 3px;padding-inline-start:10px}
+.padscore .psc em{padding:0 8px;min-width:30px}
+.padscore .pwinbtn,.padscore .psumbtn{font-size:15px;padding:3px 14px}
 .psc.psc1{border-color:#FFC83D;box-shadow:0 2px 8px rgba(255,200,61,.5)}
 .padsp{flex:1}
 .padbtn{background:#E2448F;color:#fff;border:0;border-radius:999px;font:700 22px 'Heebo',sans-serif;padding:9px 26px;cursor:pointer}
@@ -1228,7 +1233,7 @@ const PAD_PTS=10;
 function padPoints(root){const el=root.querySelector('.padscore');if(!el)return;const m=new Map();
   PAD.posts.forEach(p=>{const n=String(p.name||'').replace(/\s+/g,' ').trim();if(n)m.set(n,(m.get(n)||0)+PAD_PTS)});
   const L=[...m].sort((a,b)=>b[1]-a[1]);
-  el.innerHTML=L.length?`<b class="psctl">נקודות</b>`+L.map(([n,v],i)=>`<span class="psc${i===0?' psc1':''}"><span>${esc(n)}</span><em>${v}</em></span>`).join('')+`<span class="padsp"></span><button type="button" class="pwinbtn">הכרזת הזוכים</button>${padIsEditor()?'<button type="button" class="psumbtn">טבלת סיכום</button>':''}`:'';
+  el.innerHTML=L.length?`<b class="psctl">נקודות</b><button type="button" class="pwinbtn">הכרזת הזוכים</button>${padIsEditor()?'<button type="button" class="psumbtn">טבלת סיכום</button>':''}`+L.map(([n,v],i)=>`<span class="psc${i===0?' psc1':''}"><span>${esc(n)}</span><em>${v}</em></span>`).join(''):'';
   el.style.display=L.length?'':'none';PAD_RANK=L}
 let PAD_RANK=[];
 function padSummary(){if(!padIsEditor()||!PAD_RANK.length)return;const tot=PAD_RANK.reduce((x,r)=>x+r[1],0);
