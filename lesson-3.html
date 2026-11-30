@@ -633,6 +633,11 @@ button.wheel{border:0;cursor:pointer;font-family:'Heebo',sans-serif}
 <style>
 /* שיעור 3: תיקיית חומרים בכל חלון */
 .fstrip{margin-top:14px;display:flex;align-items:center;gap:16px;background:#FFFBEA;border:2px solid #F5D25A;border-radius:18px;padding:10px 18px}
+.fstrip.matc{cursor:pointer}
+.fstrip.matc:not(.open){width:fit-content;padding:6px 22px 6px 26px}
+.fstrip.matc:not(.open) .fch{display:none}
+.fstrip.matc:not(.open)>b{max-width:none}
+.fstrip.matc:not(.open):hover{background:#FFF3C4}
 .fstrip .folderbtn{width:56px;height:56px;flex:0 0 auto;border-width:2px}
 .fstrip .folderbtn svg{width:28px;height:28px}
 .fstrip>b{flex:0 0 auto;font-size:23px;color:#6B5A00;line-height:1.2;max-width:170px}
@@ -645,6 +650,11 @@ a.fchip:hover{border-color:#E2448F;transform:translateY(-2px)}
 .fchip.ytc .yi svg{width:14px;height:14px;fill:#fff;stroke:none}
 .fbtn{border:0;border-radius:999px;background:var(--deep);color:#fff;font:700 18px 'Heebo',sans-serif;padding:5px 16px;cursor:pointer}
 .fbtn.ycopy{background:#E2448F}
+.fch:has(.ytc){display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+.fch:has(.ytc) .fchip{width:100%;font-size:19px;padding:5px 8px 5px 14px;white-space:nowrap}
+.fch:has(.ytc) a.fchip{padding:7px 14px}
+.fchip.ytc .fbtn{font-size:16px;padding:4px 12px}
+.fchip.ytc .fbtn:first-of-type{margin-inline-start:auto}
 .steps3{align-items:center}
 .steps3 i{font-size:26px;font-weight:800;color:var(--blue)}
 .pwrap .pbox{flex:0 0 400px}
@@ -660,7 +670,127 @@ a.fchip:hover{border-color:#E2448F;transform:translateY(-2px)}
 .slidebox .txt{flex:1;font-size:26px;font-weight:600}
 .slidebox .wheel{margin:0;font-size:22px}
 .slidebox .wheel.off{background:#B8C7D1;cursor:default}
-.allf .fstrip{margin-top:8px;padding:6px 18px}
+.doors{display:flex;justify-content:center;align-items:flex-end;gap:34px;margin:8px auto 0;padding:0 30px;border-bottom:10px solid #D9E4EA;width:fit-content}
+.door{position:relative;width:236px;height:330px;font-family:'Heebo',sans-serif;cursor:pointer;padding:0;background:var(--c);border-radius:118px 118px 0 0;border:10px solid #fff;border-bottom:0;box-shadow:0 0 0 3px #D9E4EA,0 14px 26px rgba(11,79,124,.18);display:flex;flex-direction:column;align-items:center;text-decoration:none;transition:.25s}
+.door::before{content:'';position:absolute;inset:16px 16px 0;border:4px solid rgba(255,255,255,.45);border-bottom:0;border-radius:98px 98px 0 0;pointer-events:none}
+.door:hover{transform:translateY(-8px)}
+.dnum{margin-top:44px;background:#fff;color:var(--c);font-size:34px;font-weight:800;border-radius:999px;padding:4px 26px;position:relative}
+.dsign{margin-top:34px;position:relative;background:#FFFBEA;border:3px solid #F5D25A;border-radius:14px;padding:12px 10px;width:176px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#2F3437;transform:rotate(-3deg);box-shadow:0 6px 12px rgba(0,0,0,.2)}
+.door:nth-child(even) .dsign{transform:rotate(3deg)}
+.dsign::before{content:'';position:absolute;top:-30px;left:50%;width:2px;height:28px;background:#fff}
+.dsign b{font-size:23px;line-height:1.15;text-align:center}
+.dsign svg{width:26px;height:26px;fill:none;stroke:var(--c);stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
+.dknob{position:absolute;left:26px;top:230px;width:22px;height:22px;border-radius:50%;background:#FFD54A;box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.raopenrow{display:flex;justify-content:center;margin-top:14px}
+.raopen{font:700 22px 'Heebo',sans-serif;border:0;border-radius:999px;background:var(--deep);color:#fff;padding:9px 30px;cursor:pointer}
+.raopen:hover{transform:translateY(-2px)}
+#raShow{position:absolute;inset:0;z-index:45;background:#F3F7F9;display:none;flex-direction:column;padding:26px 40px 30px}
+#raShow.on{display:flex}
+.ratop{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.ratop em{font-style:normal;background:var(--c);color:#fff;font-weight:800;font-size:28px;border-radius:999px;padding:6px 26px}
+.ratop b{font-size:30px;color:var(--deep)}
+.rasp{flex:1}
+.racount{font-size:24px;font-weight:700;color:var(--muted)}
+.rafull,.rax{width:52px;height:52px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 8px rgba(11,79,124,.2);cursor:pointer;font:700 34px 'Heebo',sans-serif;color:var(--deep);line-height:1;display:flex;align-items:center;justify-content:center}
+.rafull svg{width:26px;height:26px;fill:none;stroke:var(--deep);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#raShow>.rax{position:absolute;top:26px;left:40px}
+.ramsg{margin:auto;font-size:40px;font-weight:700;color:var(--deep)}
+.ramain{flex:1;min-height:0;display:flex;align-items:center;gap:18px}
+.ranav{flex:0 0 auto;width:64px;height:64px;border-radius:50%;border:0;background:var(--c);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ranav svg{width:32px;height:32px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.ranav:disabled{background:#D9E4EA;cursor:default}
+.raslide{flex:1;min-width:0;height:100%;background:#fff;border:4px solid var(--c);border-top-width:20px;border-radius:24px;box-shadow:0 14px 34px rgba(11,79,124,.16);display:flex;flex-direction:column;padding:22px 36px;overflow:hidden}
+.rast{font-size:52px;line-height:1.15;color:var(--deep);text-align:right}
+.ramed{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin:14px 0}
+.ramed .rdaud audio{width:760px}
+.rawho{font-size:26px;font-weight:700;color:var(--muted);text-align:left}
+.whatrow{display:flex;flex-direction:row-reverse;align-items:center;gap:44px;margin-top:10px}
+.fcx{flex:0 0 290px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.fct{font-size:22px;color:var(--deep);text-align:center;line-height:1.2}
+.fcard{width:290px;height:210px;border:0;background:none;padding:0;cursor:pointer;perspective:900px}
+.fcin{display:block;position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fcard.flip .fcin{transform:rotateY(180deg)}
+.fcf,.fcb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center;font-family:'Heebo',sans-serif;box-shadow:0 8px 20px rgba(11,79,124,.2)}
+.fcf{background:#2B78C5;color:#fff;font-weight:800;font-size:62px}
+.fcb{background:#fff;border:4px solid #2B78C5;color:var(--deep);font-weight:700;font-size:30px;line-height:1.3;transform:rotateY(180deg)}
+.fcn{display:flex;align-items:center;gap:16px;font-size:22px;font-weight:700;color:var(--muted)}
+.fcnav{width:46px;height:46px;border-radius:50%;border:0;background:#2B78C5;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.fcnav svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.whatartw{position:relative;flex:0 0 260px;width:260px;cursor:pointer}
+.whatart{display:block;width:100%;height:auto}
+.sb{position:absolute;background:#fff;border:3px solid var(--bc,#0B4F7C);color:#0B4F7C;font:800 23px 'Heebo',sans-serif;border-radius:22px;padding:5px 16px;white-space:nowrap;box-shadow:0 4px 10px rgba(11,79,124,.2);opacity:0;transform:scale(0);transform-origin:50% 120%;pointer-events:none}
+.sb::after{content:'';position:absolute;bottom:-13px;right:22px;border:7px solid transparent;border-top-color:var(--bc,#0B4F7C);border-right-color:var(--bc,#0B4F7C)}
+.sb1{--bc:#E2448F;top:2%;left:-6%}
+.sb2{--bc:#2B78C5;top:27%;right:-12%}
+.sb3{--bc:#FA7548;top:52%;left:-4%}
+.sb4{--bc:#1FA890;top:76%;right:-10%}
+.whatartw:hover .sb{animation:sbPop .45s cubic-bezier(.3,1.6,.5,1) forwards}
+.whatartw:hover .sb2{animation-delay:.3s}
+.whatartw:hover .sb3{animation-delay:.6s}
+.whatartw:hover .sb4{animation-delay:.9s}
+@keyframes sbPop{0%{opacity:0;transform:scale(0)}100%{opacity:1;transform:scale(1)}}
+.whatp{flex:1;min-width:0;text-align:right}
+.whatp p{font-size:32px;line-height:1.5;color:var(--deep);margin:0 0 18px}
+.whatp p:first-child{font-weight:800;font-size:38px}
+.rdeck{display:none}
+#roomsRoot.deck .rmain{display:none}
+#roomsRoot.deck .rdeck{display:block}
+.rdhd{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.rdhd b{font-size:28px;color:var(--c);flex:1}
+.rdcount{font-size:20px;font-weight:700;color:var(--muted)}
+.rdbtn,.rdbtn2{font:700 20px 'Heebo',sans-serif;border-radius:999px;padding:8px 22px;cursor:pointer;display:inline-block}
+.rdbtn{border:0;background:var(--c);color:#fff}
+.rdbtn2{border:2px solid var(--c);background:#fff;color:var(--c)}
+.rdbtn:disabled{opacity:.5;cursor:default}
+.rdbody{display:flex;gap:18px;height:500px}
+.rdstage{flex:1;min-width:0;display:flex;align-items:center;gap:10px}
+.rdnav{flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:0;background:var(--c);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.rdnav svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.rdnav:disabled{background:#D9E4EA;cursor:default}
+.rdslide,.rdform{flex:1;min-width:0;height:100%;background:#fff;border:3px solid var(--c);border-top-width:14px;border-radius:18px;box-shadow:0 10px 24px rgba(11,79,124,.14);display:flex;flex-direction:column;padding:16px 24px;overflow:hidden}
+.rdst{font-size:34px;line-height:1.15;color:var(--deep);text-align:right}
+.rdmed{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin:10px 0}
+.rdimg{max-width:100%;max-height:100%;border-radius:12px;object-fit:contain}
+.rdframe{width:100%;height:100%;border:0;border-radius:12px;background:#000}
+.rdaud audio{width:520px;max-width:100%}
+.rdwho{font-size:20px;font-weight:700;color:var(--muted);text-align:left}
+.rdempty{align-items:center;justify-content:center;gap:14px}
+.rdempty .rdst{font-size:54px;color:var(--c);text-align:center}
+.rdhint{font-size:24px;color:var(--muted)}
+.rdform{gap:14px;justify-content:center}
+.rdft{font-size:30px;color:var(--c)}
+.rdform input.rdname,.rdform input.rdtitle{font:500 24px 'Heebo',sans-serif;border:2px solid #D9E4EA;border-radius:12px;padding:10px 16px;width:100%}
+.rdform input:focus{outline:0;border-color:var(--c)}
+.rdpickrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rdpick{font-size:20px;color:var(--muted)}
+.rdmsg{font-size:20px;font-weight:700;color:#C0392B}
+.rdstrip{flex:0 0 220px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;padding:2px}
+.rdth{display:flex;align-items:center;gap:10px;border:2px solid #D9E4EA;border-radius:12px;background:#fff;padding:8px 10px;cursor:pointer;font:600 18px 'Heebo',sans-serif;color:var(--ink);text-align:right}
+.rdth em{font-style:normal;flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.rdth span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rdth.on{border-color:var(--c);background:#F3F9FD}
+.rdadd{flex:0 0 auto;height:64px;border:3px dashed var(--c);border-radius:12px;background:#fff;color:var(--c);font:800 40px 'Heebo',sans-serif;line-height:1;cursor:pointer}
+.rdadd:hover{background:#F3F9FD}
+.door.on{transform:translateY(-10px);box-shadow:0 0 0 5px var(--c),0 14px 26px rgba(11,79,124,.25)}
+.roompanel{margin-top:22px;border:3px solid var(--c);border-radius:20px;padding:16px 22px;background:#fff}
+.roompanel:empty{display:none}
+.rq{display:flex;align-items:center;gap:14px}
+.rq em{font-style:normal;background:var(--c);color:#fff;font-weight:800;font-size:22px;border-radius:999px;padding:4px 18px;flex:0 0 auto}
+.rq b{font-size:28px;color:var(--deep);flex:1}
+.rq .fbtn{font-size:20px;padding:8px 20px;text-decoration:none}
+.rq .rdeck{background:var(--c)}
+.ra{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ra .fchip{font-size:22px;padding:8px 18px;border-color:#D9E4EA}
+.doorfoot{display:flex;justify-content:center;margin-top:26px}
+.doorfoot .wheel{margin:0;font-size:24px;padding:12px 30px}
+.doorfoot .wheel.off{background:#B8C7D1;cursor:default}
+.kitlead{margin:0 0 14px;font-size:25px;font-weight:600;color:var(--deep);text-align:center}
+.allf.kits .fstrip{margin-top:16px;padding:16px 22px}
+.allf.kits .fchip{font-size:23px;padding:9px 20px}
+.allf .fstrip{margin-top:6px;padding:4px 18px}
+.allf .fch{gap:6px 10px}
+.allf .fch:has(.ytc){gap:5px 12px}
+.allf .fch:has(.ytc) a.fchip{padding:5px 14px}
 .allf .fstrip:first-child{margin-top:0}
 .allf .fstrip>b{flex:0 0 190px;max-width:190px}
 </style>
@@ -683,6 +813,7 @@ a.fchip:hover{border-color:#E2448F;transform:translateY(-2px)}
   <div class="cols">
     <div class="panel blue">
       <div class="phead">חלק 1 · מהחומרים שלי לתוצר</div>
+      <div role="button" tabindex="0" data-move class="act" data-open="what"><span class="art"><svg class="a" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1E1E1E"/><path d="M14 44v-8a18 18 0 0 1 36 0v8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M23 44v-6a9 9 0 0 1 18 0v6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></span><span data-edit>מה זה NotebookLM?<small>מחברת חכמה מהחומרים שלי</small></span></div>
       <div role="button" tabindex="0" data-move class="act" data-open="letter"><span class="art"><svg class="a" viewBox="0 0 64 64"><rect x="5" y="14" width="54" height="38" rx="6" fill="#FFE27A" stroke="#C98F00" stroke-width="2.5"/><path d="M7 18l25 19 25-19" fill="none" stroke="#C98F00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="18" r="10" fill="#E2448F"/><path d="M48 13v10M43 18h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><span data-edit>מכתב להורים<small>אינפוגרפיקה: מה עשינו השבוע</small></span></div>
       <div role="button" tabindex="0" data-move class="act" data-open="yt"><span class="art"><svg class="a" viewBox="0 0 64 64"><rect x="4" y="12" width="56" height="40" rx="12" fill="#FF0000"/><path d="M26 22v20l18-10z" fill="#fff"/></svg></span><span data-edit>מסרטון למערך שיעור<small>מבינים סרטון יוטיוב</small></span></div>
       <div role="button" tabindex="0" data-move class="act" data-open="podcast"><span class="art"><svg class="a" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#E6DDFF"/><path d="M14 38v-6a18 18 0 0 1 36 0v6" fill="none" stroke="#5B3FC4" stroke-width="4" stroke-linecap="round"/><rect x="9" y="34" width="11" height="17" rx="5" fill="#7A5BD6"/><rect x="44" y="34" width="11" height="17" rx="5" fill="#7A5BD6"/></svg></span><span data-edit>פודקאסט<small>מקשיבים ומדברים</small></span></div>
@@ -692,7 +823,8 @@ a.fchip:hover{border-color:#E2448F;transform:translateY(-2px)}
       <h2>מתחם צפייה ומשאבים</h2>
       <div role="button" tabindex="0" data-move class="mrow wh" data-open="rec"><span class="art"><svg class="a" viewBox="0 0 64 64"><rect x="6" y="18" width="36" height="28" rx="6" fill="#FF3B3B"/><path d="M42 28l16-9v26l-16-9z" fill="#C81E1E"/><circle cx="16" cy="26" r="3" fill="#fff"/></svg></span><span data-edit>הקלטת השיעור</span></div>
       <a class="mrow" href="https://notebooklm.google.com/" target="_blank" rel="noopener"><span class="art"><svg class="a" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1E1E1E"/><path d="M14 44v-8a18 18 0 0 1 36 0v8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M23 44v-6a9 9 0 0 1 18 0v6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></span><span>כניסה ל-NotebookLM</span></a>
-      <div role="button" tabindex="0" data-move class="mrow" data-open="files"><span class="art"><svg class="a" viewBox="0 0 64 64"><path d="M6 18a5 5 0 0 1 5-5h13l6 6h23a5 5 0 0 1 5 5v24a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5z" fill="#FFD166" stroke="#C98F00" stroke-width="2.5" stroke-linejoin="round"/><rect x="18" y="26" width="16" height="12" rx="2" fill="#fff" stroke="#555" stroke-width="2"/><rect x="30" y="31" width="16" height="12" rx="2" fill="#fff" stroke="#555" stroke-width="2"/></svg></span><span data-edit>חומרים להדגמה ולתרגול</span></div>
+      <a class="mrow" href="https://notebook.google.com/notebook/bbbb6b89-33e3-4ff9-8377-99b08811cbad" target="_blank" rel="noopener"><span class="art"><svg class="a" viewBox="0 0 64 64"><rect x="12" y="6" width="42" height="52" rx="6" fill="#2B78C5"/><rect x="17" y="6" width="37" height="52" rx="5" fill="#fff" stroke="#2B78C5" stroke-width="3"/><g fill="#0B4F7C"><rect x="8" y="15" width="12" height="4" rx="2"/><rect x="8" y="26" width="12" height="4" rx="2"/><rect x="8" y="37" width="12" height="4" rx="2"/><rect x="8" y="48" width="12" height="4" rx="2"/></g><rect x="26" y="15" width="20" height="5" rx="2.5" fill="#E2448F"/><rect x="26" y="26" width="22" height="4" rx="2" fill="#9FDCF5"/><rect x="26" y="34" width="16" height="4" rx="2" fill="#9FDCF5"/><circle cx="40" cy="47" r="6" fill="#FFC83D"/></svg></span><span>נוטבוק לדוגמה: מצגת הדבורים</span></a>
+      <div role="button" tabindex="0" data-move class="mrow" data-open="files"><span class="art"><svg class="a" viewBox="0 0 64 64"><path d="M6 18a5 5 0 0 1 5-5h13l6 6h23a5 5 0 0 1 5 5v24a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5z" fill="#FFD166" stroke="#C98F00" stroke-width="2.5" stroke-linejoin="round"/><rect x="18" y="26" width="16" height="12" rx="2" fill="#fff" stroke="#555" stroke-width="2"/><rect x="30" y="31" width="16" height="12" rx="2" fill="#fff" stroke="#555" stroke-width="2"/></svg></span><span data-edit>ערכות מאמרים לשיעור</span></div>
       <div role="button" tabindex="0" data-move class="mrow" data-open="wheel"><span class="art"><svg class="a" viewBox="0 0 64 64"><g transform="translate(32 35)"><path d="M0 0L0-26A26 26 0 0 1 22.5-13z" fill="#E2448F"/><path d="M0 0L22.5-13A26 26 0 0 1 22.5 13z" fill="#FFC83D"/><path d="M0 0L22.5 13A26 26 0 0 1 0 26z" fill="#3DBE7A"/><path d="M0 0L0 26A26 26 0 0 1-22.5 13z" fill="#2B78C5"/><path d="M0 0L-22.5 13A26 26 0 0 1-22.5-13z" fill="#7A5BD6"/><path d="M0 0L-22.5-13A26 26 0 0 1 0-26z" fill="#FA7548"/><circle r="5" fill="#fff"/></g><path d="M27 2h10l-5 9z" fill="#2F3437"/></svg></span><span>גלגל ההגרלה</span></div>
       <div class="list" id="res"></div>
       <div role="button" tabindex="0" data-move class="upload" data-open="products"><span class="art"><svg class="a" viewBox="0 0 64 64"><path d="M32 4c9 7 13 18 11 32H21C19 22 23 11 32 4z" fill="#fff" stroke="#2B78C5" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="22" r="5" fill="#9FDCF5" stroke="#2B78C5" stroke-width="2.5"/><path d="M21 28l-8 10v7l9-5zM43 28l8 10v7l-9-5z" fill="#2B78C5"/><path d="M26 40c0 7 3 11 6 16 3-5 6-9 6-16z" fill="#FA7548"/></svg></span><span data-edit>העלו את תוצרי השיעור</span></div>
@@ -754,47 +886,138 @@ const pbox=(text,lbl)=>`<div class="pbox"><span class="pbl">${lbl||'מה מבק�
 const YT_BEES='NgUv1NNJae8';
 const FILES={
  letter:[fl('letter/week-demo.txt','מה עשינו השבוע - כיתה ה'),fl('letter/week-practice.txt','מה עשינו השבוע - כיתה ו')],
- yt:[ytc(YT_BEES,'מה זה דבש? · כאן חינוכית'),fl('youtube/lesson-structure.txt','מבנה של שיעור דיבור')],
+ yt:[ytc('-7a6hrL5ngk','שיחה: במסעדה'),ytc('Ogh9gSm3HDk','שיחה: אצל הרופא'),ytc('6Z4kYZEGVxM','שיחה: מגן דוד אדום'),ytc(YT_BEES,'מה זה דבש?'),fl('youtube/lesson-structure.txt','מבנה של שיעור דיבור')],
  podcast:[fl('podcast/shuk.txt','בשוק'),fl('podcast/bus.txt','נוסעים באוטובוס')],
  deck:[fl('deck/bees-text.txt','הדבורים והדבש - טקסט'),fl('deck/bees-words.txt','הדבורים והדבש - מילים'),fl('deck/bees-questions.txt','הדבורים והדבש - שאלות')],
  video:[fl('video/ramon.txt','טיול למכתש רמון')],
  cards:[fl('cards/kitchen-words.txt','במטבח - מילים ומשפטים')],
  rooms:[fl('rooms/room1-winter.txt','חדר 1 · החורף בנגב'),fl('rooms/room2-breakfast.txt','חדר 2 · ארוחת בוקר'),fl('rooms/room3-jobs.txt','חדר 3 · מקצועות'),fl('rooms/room4-phone.txt','חדר 4 · הטלפון שלי')]
 };
-const mat=k=>folder('חומרים להדגמה ולתרגול',FILES[k]);
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.ycopy');if(!b)return;e.preventDefault();e.stopPropagation();const done=()=>{b.textContent='הועתק';setTimeout(()=>b.textContent='העתקת קישור',1500)};
+const mat=k=>folder('חומרים להדגמה ולתרגול',FILES[k]).replace('class="fstrip"','class="fstrip matc" role="button" tabindex="0"');
+/* החומרים סגורים, ונפתחים רק בלחיצה */
+document.addEventListener('click',e=>{const m=e.target.closest('.matc');if(m&&!e.target.closest('.fch'))m.classList.toggle('open')});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('matc')){e.preventDefault();e.target.classList.toggle('open')}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.ycopy');if(!b)return;e.preventDefault();e.stopPropagation();const t0=b.dataset.t0||(b.dataset.t0=b.textContent);const done=()=>{b.textContent='הועתק';setTimeout(()=>b.textContent=t0,1500)};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(b.dataset.url).then(done).catch(()=>prompt('הקישור:',b.dataset.url));else prompt('הקישור:',b.dataset.url)},true);
+const ROOMS=[
+ {c:'#0181C9',s:'טלפונים בבית הספר',q:'האם לאסור טלפונים בבית הספר?',a:[['המחלוקת סביב האיסור · מעריב','https://www.maariv.co.il/news/education/article-1261924'],['בעד האיסור · מעריב','https://www.maariv.co.il/news/opinions/article-1262741'],['שהמנהלים יחליטו · כלכליסט','https://www.calcalist.co.il/local_news/article/ryttyrrzwg']]},
+ {c:'#E2448F',s:'שיעורי בית',q:'האם צריך שיעורי בית?',a:[['מורידים גז משיעורי בית · ynet','https://www.ynet.co.il/articles/0,7340,L-5319985,00.html'],['נגד הביטול · כלכליסט','https://www.calcalist.co.il/local/articles/0,7340,L-3743599,00.html'],['למה צריך את זה בכלל? · ynet','https://www.ynet.co.il/parents/article/byuxbhmft']]},
+ {c:'#FA7548',s:'בינה מלאכותית בלימודים',q:'בינה מלאכותית בלימודים: עוזרת או מפריעה?',a:[['מחזירים את המבחן לכיתה · וואלה','https://www.walla.co.il/news/israel/3860977'],['בתי ספר שאימצו את הבינה · מעריב','https://www.maariv.co.il/news/Education/Article-1010899']]},
+ {c:'#1FA890',s:'שעת תחילת הלימודים',q:'באיזו שעה כדאי להתחיל את יום הלימודים?',a:[['להתחיל ב-8:30 · ynet','https://www.ynet.co.il/health/article/4953214'],['עוד שעת שינה · mako','https://www.mako.co.il/home-family-kids/Article-6fe020b35323971027.htm']]}
+];
+function roomsInit(){const P=document.getElementById('roomPanel'),root=document.getElementById('roomsRoot');if(!P)return;
+ const show=n=>{const r=ROOMS[n];RD.n=n;document.querySelectorAll('.door').forEach((d,i)=>d.classList.toggle('on',i===n));
+  P.style.setProperty('--c',r.c);
+  P.innerHTML=`<div class="rq"><em>חדר ${n+1}</em><b>${r.q}</b><button type="button" class="fbtn ycopy" data-url="${r.a.map(x=>x[1]).join('&#10;')}">העתקת כל הקישורים</button><button type="button" class="fbtn rdopen">המצגת של החדר</button></div><div class="ra">${r.a.map(x=>`<a class="fchip" href="${x[1]}" target="_blank" rel="noopener">${FILE_IC}${x[0]}</a>`).join('')}</div>`};
+ document.querySelectorAll('.door').forEach(d=>d.addEventListener('click',()=>show(+d.dataset.room)));
+ root.addEventListener('click',e=>{const t=e.target;
+  if(t.closest('.raopen')){raOpen();return}
+  if(t.closest('.rdopen')){rdOpen(RD.n);return}
+  if(t.closest('.rdback')){rdCloseDeck();return}
+  if(t.closest('.rdadd')){rdForm();return}
+  if(t.closest('.rdcancel')){RD.form=false;rdDraw();return}
+  if(t.closest('.rdsave')){rdSave();return}
+  const th=t.closest('.rdth');if(th){RD.i=+th.dataset.i;rdDraw();return}
+  const nv=t.closest('.rdnav');if(nv&&!nv.disabled){RD.i=Math.max(0,Math.min(RD.posts.length-1,RD.i+(+nv.dataset.d)));rdDraw()}});
+ root.addEventListener('change',e=>{const t=e.target,msg=root.querySelector('.rdmsg');
+  if(t.classList.contains('rdimgin')){const f=t.files[0];if(!f)return;shrinkImage(f).then(d=>{RD.img=d;RD.file=null;root.querySelector('.rdpick').textContent='תמונה: '+f.name}).catch(()=>{msg.textContent='לא הצלחנו לקרוא את התמונה.'})}
+  if(t.classList.contains('rdfilein')){const f=t.files[0];if(!f)return;if(f.size>PAD_MAX_FILE){t.value='';msg.textContent='הקובץ גדול מדי. עד 20MB.';return}msg.textContent='';
+   const r=new FileReader();r.onload=()=>{RD.file={name:f.name,type:f.type||'application/octet-stream',data:String(r.result).split(',')[1]||''};RD.img=null;root.querySelector('.rdpick').textContent='קובץ: '+f.name};r.readAsDataURL(f)}})}
+/* ===== המצגת של החדר: כל שקף הוא פוסט בלוח נפרד לכל חדר ===== */
+let RD={n:0,posts:[],i:0,timer:null,img:null,file:null,form:false,sig:'',loaded:false};
+const rdBoard=n=>'room'+SESSION+'-'+(n+1);
+function rdOpen(n){RD.n=n;RD.posts=[];RD.i=0;RD.sig='';RD.loaded=false;RD.form=false;document.getElementById('roomsRoot').classList.add('deck');rdDraw();rdLoad();
+ clearInterval(RD.timer);RD.timer=setInterval(()=>{const root=document.getElementById('roomsRoot');if(!root||!root.classList.contains('deck')){clearInterval(RD.timer);return}if(!RD.form)rdLoad()},8000)}
+function rdCloseDeck(){clearInterval(RD.timer);const root=document.getElementById('roomsRoot');if(root)root.classList.remove('deck');const b=document.getElementById('rdBox');if(b)b.innerHTML=''}
+function rdLoad(toLast){if(!IDEAS_API){setTimeout(()=>rdLoad(toLast),800);return}const n=RD.n;
+ jsonp(IDEAS_API+'?action=pad&board='+encodeURIComponent(rdBoard(n))).then(r=>{if(!r||!r.ok||n!==RD.n)return;const sig=r.posts.map(p=>p.id).join(',');const first=!RD.loaded;RD.loaded=true;
+  if(sig===RD.sig&&!first&&!toLast)return;RD.sig=sig;RD.posts=r.posts;if(toLast||RD.i>=RD.posts.length)RD.i=Math.max(0,RD.posts.length-1);if(!RD.form)rdDraw()}).catch(()=>{})}
+function rdMedia(p){const im=padImgs(p)[0];if(im)return `<img class="rdimg" src="${esc(im)}" alt="" onerror="padImgRetry(this)">`;
+ if(p.file){const t=p.fileType||'';if(/^audio\//.test(t))return `<div class="rdaud"><audio controls preload="none" src="${drivePlay(p.file)}"></audio></div>`;
+  if(/^video\//.test(t)||t==='application/pdf')return `<iframe class="rdframe" src="${driveFrame(p.file)}" allow="autoplay" allowfullscreen></iframe>`;
+  return `<a class="pcfile" href="${driveView(p.file)}" target="_blank" rel="noopener">${IC.file}<span>${esc(p.fileName||'קובץ')}</span></a>`}return ''}
+function rdDraw(){const box=document.getElementById('rdBox');if(!box)return;const r=ROOMS[RD.n],n=RD.posts.length,p=RD.posts[RD.i];box.style.setProperty('--c',r.c);
+ const slide=RD.form?`<div class="rdform"><b class="rdft">שקף חדש</b>
+   <input class="rdname" maxlength="40" placeholder="שמות חברי הצוות" value="${esc(lsGet('rdNames'+RD.n,''))}">
+   <input class="rdtitle" maxlength="120" placeholder="כותרת השקף">
+   <div class="rdpickrow"><label class="rdbtn2">הוספת תמונה<input class="rdimgin" type="file" accept="image/*" hidden></label><label class="rdbtn2">הוספת סרטון או פודקאסט<input class="rdfilein" type="file" accept="audio/*,video/*,.pdf" hidden></label></div>
+   <span class="rdpick">תמונה, או קובץ וידאו / שמע עד 20MB</span>
+   <div class="rdpickrow"><button type="button" class="rdbtn rdsave">הוספה למצגת</button><button type="button" class="rdbtn2 rdcancel">ביטול</button><span class="rdmsg"></span></div></div>`
+  :p?`<div class="rdslide"><b class="rdst">${esc(p.title||'')}</b><div class="rdmed">${rdMedia(p)}</div><span class="rdwho">${esc(p.name||'')}</span></div>`
+  :`<div class="rdslide rdempty"><b class="rdst">${RD.loaded?'חדר מס׳ '+(RD.n+1):'טוען...'}</b><span class="rdhint">${RD.loaded?'עוד אין שקפים. לוחצים על הפלוס ומוסיפים שקף.':''}</span></div>`;
+ box.innerHTML=`<div class="rdhd"><button type="button" class="rdbtn2 rdback">חזרה לדלתות</button><b>חדר ${RD.n+1} · ${esc(r.s)}</b><span class="rdcount">${n?`שקף ${RD.i+1} מתוך ${n}`:''}</span></div>
+  <div class="rdbody"><div class="rdstage"><button type="button" class="rdnav" data-d="-1"${RD.i>0&&!RD.form?'':' disabled'}>${IC.prev}</button>${slide}<button type="button" class="rdnav" data-d="1"${RD.i<n-1&&!RD.form?'':' disabled'}>${IC.next}</button></div>
+  <div class="rdstrip">${RD.posts.map((q,i)=>`<button type="button" class="rdth${i===RD.i&&!RD.form?' on':''}" data-i="${i}"><em>${i+1}</em><span>${esc(q.title||q.fileName||'שקף')}</span></button>`).join('')}<button type="button" class="rdadd" title="שקף חדש">+</button></div></div>`}
+function rdForm(){RD.form=true;RD.img=null;RD.file=null;rdDraw();const t=document.querySelector('.rdtitle');if(t)t.focus()}
+function rdSave(){const root=document.getElementById('roomsRoot'),msg=root.querySelector('.rdmsg'),btn=root.querySelector('.rdsave');
+ const name=root.querySelector('.rdname').value.trim(),title=root.querySelector('.rdtitle').value.trim();
+ if(!name){msg.textContent='כתבו את שמות חברי הצוות.';return}if(!title&&!RD.img&&!RD.file){msg.textContent='השקף ריק.';return}
+ if(!IDEAS_API){msg.textContent='המצגת עוד לא מחוברת. נסו שוב בעוד רגע.';return}
+ lsSet('rdNames'+RD.n,name);btn.disabled=true;msg.textContent=RD.file?'מעלה קובץ, זה לוקח רגע...':RD.img?'מעלה תמונה...':'שומר...';
+ fetch(IDEAS_API,{method:'POST',body:JSON.stringify({action:'padAdd',board:rdBoard(RD.n),course:COURSE,post:{name,title,text:'',link:'',shelf:''},file:RD.file,images:RD.img?[{type:'image/jpeg',data:RD.img}]:[],image:RD.img?{type:'image/jpeg',data:RD.img}:null})})
+  .then(r=>r.json()).then(r=>{if(!r||!r.ok)throw new Error(r&&r.error||'שגיאה');RD.form=false;RD.img=null;RD.file=null;rdLoad(true)})
+  .catch(e=>{msg.textContent='לא הצלחנו לשמור: '+e.message;btn.disabled=false})}
+/* ===== הקרנת כל המצגות: השקפים של כל החדרים ברצף, על כל המסך ===== */
+let RA={list:[],i:0,on:false};
+function raEl(){let el=document.getElementById('raShow');if(!el){el=document.createElement('div');el.id='raShow';document.getElementById('zoom').parentNode.appendChild(el);
+  el.addEventListener('click',e=>{const t=e.target;if(t.closest('.rax')){raClose();return}if(t.closest('.rafull')){padFull();return}const nv=t.closest('.ranav');if(nv&&!nv.disabled)raGo(+nv.dataset.d)})}return el}
+function raOpen(){const el=raEl();RA.on=true;RA.list=[];RA.i=0;el.classList.add('on');el.innerHTML='<div class="ramsg">טוען את המצגות...</div><button type="button" class="rax" title="סגירה">×</button>';
+ if(!IDEAS_API){el.querySelector('.ramsg').textContent='המצגות עוד לא מחוברות. נסו שוב בעוד רגע.';return}
+ const one=n=>jsonp(IDEAS_API+'?action=pad&board='+encodeURIComponent(rdBoard(n))).catch(()=>jsonp(IDEAS_API+'?action=pad&board='+encodeURIComponent(rdBoard(n)))).then(r=>r&&r.ok?r.posts:[]).catch(()=>[]);
+ Promise.all(ROOMS.map((r,n)=>one(n))).then(all=>{if(!RA.on)return;RA.list=[];all.forEach((ps,n)=>ps.forEach(q=>RA.list.push({p:q,n})));RA.i=0;raDraw()})}
+function raClose(){RA.on=false;const el=document.getElementById('raShow');if(el){el.classList.remove('on');el.innerHTML=''}}
+function raGo(d){if(!RA.list.length)return;RA.i=Math.max(0,Math.min(RA.list.length-1,RA.i+d));raDraw()}
+function raDraw(){const el=raEl(),n=RA.list.length,x=RA.list[RA.i];
+ if(!x){el.innerHTML='<div class="ramsg">עוד אין שקפים באף חדר.</div><button type="button" class="rax" title="סגירה">×</button>';return}
+ const r=ROOMS[x.n],p=x.p;el.style.setProperty('--c',r.c);
+ el.innerHTML=`<div class="ratop"><em>חדר ${x.n+1}</em><b>${esc(r.s)}</b><span class="rasp"></span><span class="racount">שקף ${RA.i+1} מתוך ${n}</span><button type="button" class="rafull" title="מסך מלא">${IC.full}</button><button type="button" class="rax" title="סגירה">×</button></div>
+  <div class="ramain"><button type="button" class="ranav" data-d="-1"${RA.i>0?'':' disabled'}>${IC.prev}</button>
+   <div class="raslide"><b class="rast">${esc(p.title||'')}</b><div class="ramed">${rdMedia(p)}</div><span class="rawho">${esc(p.name||'')}</span></div>
+   <button type="button" class="ranav" data-d="1"${RA.i<n-1?'':' disabled'}>${IC.next}</button></div>`}
+document.addEventListener('keydown',e=>{if(!RA.on)return;if(e.key==='Escape'){raClose();return}if(e.key==='ArrowLeft'||e.key===' '){e.preventDefault();raGo(1)}else if(e.key==='ArrowRight'){e.preventDefault();raGo(-1)}});
+/* ===== כרטיסיות למידה: דוגמה שמתהפכת בלחיצה ===== */
+const FC=[['סיר','מבשלים בו מרק או אורז.'],['מחבת','מטגנים בה ביצה.'],['צלחת','שמים בה את האוכל.'],['כוס','שותים ממנה מים.'],['כף','אוכלים איתה מרק.'],['מזלג','אוכלים איתו סלט.'],['סכין','חותכים איתה ירקות.'],['קערה','מערבבים בה סלט.']];
+function fcInit(){const c=document.getElementById('fcard');if(!c)return;let i=0;
+ const draw=()=>{c.classList.remove('flip');document.getElementById('fcf').textContent=FC[i][0];document.getElementById('fcb').textContent=FC[i][1];document.getElementById('fcc').textContent=(i+1)+' / '+FC.length};
+ c.onclick=()=>c.classList.toggle('flip');
+ c.parentNode.querySelectorAll('.fcnav').forEach(b=>b.onclick=()=>{i=(i+ +b.dataset.d+FC.length)%FC.length;draw()});
+ draw()}
 const WIN={
+ what:()=>({t:'מה זה NotebookLM?',h:`
+  <div class="whatrow"><div class="whatartw"><svg class="whatart" viewBox="0 0 240 280" aria-hidden="true"><rect x="38" y="26" width="176" height="236" rx="16" fill="#0B4F7C" opacity=".18"/><rect x="28" y="16" width="176" height="236" rx="16" fill="#2B78C5"/><rect x="44" y="16" width="160" height="236" rx="14" fill="#fff" stroke="#2B78C5" stroke-width="4"/><g fill="#0B4F7C"><rect x="18" y="44" width="38" height="12" rx="6"/><rect x="18" y="84" width="38" height="12" rx="6"/><rect x="18" y="124" width="38" height="12" rx="6"/><rect x="18" y="164" width="38" height="12" rx="6"/><rect x="18" y="204" width="38" height="12" rx="6"/></g><rect x="78" y="46" width="100" height="16" rx="8" fill="#E2448F"/><g fill="#9FDCF5"><rect x="78" y="82" width="106" height="10" rx="5"/><rect x="78" y="106" width="84" height="10" rx="5"/><rect x="78" y="130" width="106" height="10" rx="5"/><rect x="78" y="154" width="66" height="10" rx="5"/></g><rect x="78" y="186" width="46" height="40" rx="8" fill="#FFC83D"/><rect x="134" y="186" width="46" height="40" rx="8" fill="#3DBE7A"/><path d="M96 197v18l14-9z" fill="#fff"/><path d="M146 212l8-10 7 7 9-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M212 20l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#FFC83D"/><path d="M222 78l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#FA7548"/></svg><span class="sb sb1">מצגת!</span><span class="sb sb2">פודקאסט!</span><span class="sb sb3">סרטון!</span><span class="sb sb4">כרטיסיות!</span></div><div class="whatp"><p>NotebookLM הוא מחברת חכמה של גוגל.</p><p>אנחנו מעלים אליה את החומרים שלנו: טקסט, קובץ, קישור או סרטון.</p><p>המחברת קוראת את החומרים, ועונה רק מתוכם. היא לא מביאה מידע ממקום אחר.</p><p>אחר כך היא יוצרת מהחומרים תוצר מוכן לשיעור: מצגת, פודקאסט, סרטון או כרטיסיות.</p><p>הכלי בחינם. צריך רק חשבון גוגל.</p></div></div>`}),
  letter:()=>({t:'מכתב להורים',h:`
-  ${steps('מעלים: מה עשינו השבוע','לוחצים: אינפוגרפיקה','כותבים מה רוצים')}
-  <div class="pwrap">${pbox('מכתב קצר להורים: מה עשינו השבוע בכיתה. עברית פשוטה, כותרת גדולה וציורים.')}${gal([['letter-1','הרשימות של המורה'],['letter-2','המכתב להורים']])}</div>
+  ${steps('מה עשינו השבוע: מקור או טקסט מועתק','לוחצים: אינפוגרפיקה','כותבים מה רוצים')}
+  <div class="pwrap">${pbox('מכתב קצר להורים. עברית פשוטה, כותרת גדולה וציורים.')}${gal([['letter-1','בוחרים סגנון וכותבים בקשה'],['letter-2','המכתב להורים']])}</div>
   ${mat('letter')}`}),
  yt:()=>({t:'מסרטון למערך שיעור',h:`
   ${steps('מדביקים קישור ליוטיוב','שואלים: על מה הסרטון?','מבקשים מערך שיעור')}
-  <div class="pwrap">${pbox('בנה מערך שיעור של 45 דקות על הסרטון. התלמידים לומדים עברית כשפה שנייה. רוב הזמן התלמידים מדברים.')}${gal([['yt-1','הסרטון בתוך המחברת'],['yt-2','מערך השיעור']])}</div>
+  <div class="pwrap">${pbox('בנה מערך שיעור של 45 דקות על הסרטון. התלמידים לומדים עברית כשפה שנייה. רוב הזמן התלמידים מדברים.')}${gal([['yt-1','מדביקים את הקישור'],['yt-2','מערך השיעור']])}</div>
   ${mat('yt')}`}),
  podcast:()=>({t:'פודקאסט',h:`
-  ${steps('מעלים טקסט','סקירה קולית: לוחצים על העיפרון','כותבים מה רוצים')}
+  ${steps('מעלים טקסט','לוחצים: סקירה קולית','כותבים מה רוצים')}
   <div class="pwrap">${pbox('דברו לאט, בעברית פשוטה ובמשפטים קצרים. בסוף שאלו את המאזינים 3 שאלות.')}${gal([['podcast-1','כאן כותבים את הבקשה'],['podcast-2','הפודקאסט מוכן']])}</div>
   ${talk('מקשיבים לקטע קצר, עוצרים, ועונים בקול בזוגות.')}
   ${mat('podcast')}`}),
  deck:()=>({t:'מצגת לשיעור',h:`
-  ${steps('מעלים את כל חומרי השיעור','לוחצים: מצגת','בוחרים סגנון','עורכים שקף')}
-  <div class="pwrap">${pbox('מצגת לכיתה ו. מעט מילים בכל שקף, תמונות גדולות, ושאלה לשיחה בכל שקף.')}${gal([['deck-1','בוחרים סגנון'],['deck-2','המצגת'],['deck-3','עורכים שקף']])}</div>
+  ${steps('מעלים את כל חומרי השיעור','לוחצים: מצגת','בוחרים סוג מצגת','עורכים שקף')}
+  <div class="pwrap">${pbox('מצגת לכיתה ו. מעט מילים בכל שקף, תמונות גדולות, ושאלה לשיחה בכל שקף.')}${gal([['deck-1','בוחרים סוג מצגת'],['deck-2','המצגת'],['deck-3','עורכים שקף']])}</div>
   ${mat('deck')}`}),
- rooms:()=>({t:'תרגיל בחדרים',h:`
-  <div class="rooms"><div class="tip"><em>1</em><b>פותחים את החומר של החדר</b><span>כל חדר מקבל נושא אחר.</span></div><div class="tip"><em>2</em><b>יוצרים תוצר אחד</b><span>מכתב, מערך שיעור, פודקאסט או מצגת.</span></div><div class="tip"><em>3</em><b>כותבים בשקף של החדר</b><span>מה יצרנו, ואיך התלמידים ידברו בעזרתו.</span></div></div>
-  <div class="slidebox"><span class="lbl">המצגת המשותפת</span><span class="txt">לכל חדר יש שקף אחד. בסוף כל חדר מציג.</span>${LINKS.deck?`<a class="wheel" href="${esc(LINKS.deck)}" target="_blank" rel="noopener">למצגת המשותפת</a>`:'<span class="wheel off">המצגת תחובר כאן</span>'}</div>
-  ${folder('החומרים של החדרים',FILES.rooms)}`}),
+ rooms:()=>({t:'תרגיל בחדרים',h:`<div id="roomsRoot">
+  <div class="rmain"><div class="doors">${ROOMS.map((r,n)=>`<button type="button" class="door" style="--c:${r.c}" data-room="${n}"><span class="dnum">חדר ${n+1}</span><span class="dsign"><b>${r.s}</b></span><i class="dknob"></i></button>`).join('')}</div>
+  <div class="roompanel" id="roomPanel"></div>
+  <div class="raopenrow"><button type="button" class="raopen">הקרנת כל המצגות</button></div></div>
+  <div class="rdeck" id="rdBox"></div></div>`,after:roomsInit}),
  video:()=>({t:'סרטון פתיחה לשיעור',h:`
-  ${steps('מעלים את חומר השיעור','לוחצים: סקירת וידאו','כותבים מה רוצים')}
+  ${steps('מעלים את חומר השיעור','לוחצים: סקירה בווידאו','כותבים מה רוצים')}
   <div class="pwrap">${pbox('סרטון פתיחה קצר לשיעור. עברית פשוטה. בסוף שאלה אחת לכיתה.')}${gal([['video-1','כאן כותבים את הבקשה'],['video-2','סרטון הפתיחה']])}</div>
   ${mat('video')}`}),
  cards:()=>({t:'כרטיסיות למידה',h:`
-  ${steps('מעלים רשימת מילים','לוחצים: כרטיסיות','כותבים מה רוצים')}
-  <div class="pwrap">${pbox('כרטיסיות למילים החדשות. בצד אחד המילה. בצד השני משפט קצר עם המילה.')}${gal([['cards-1','צד אחד: המילה'],['cards-2','צד שני: המשפט']])}</div>
-  ${mat('cards')}`}),
- files:()=>({t:'חומרים להדגמה ולתרגול',h:`<div class="allf">${folder('מכתב להורים',FILES.letter)}${folder('מסרטון למערך שיעור',FILES.yt)}${folder('פודקאסט',FILES.podcast)}${folder('מצגת לשיעור',FILES.deck)}${folder('תרגיל בחדרים',FILES.rooms)}${folder('סרטון פתיחה',FILES.video)}${folder('כרטיסיות למידה',FILES.cards)}</div>`}),
+  ${steps('מעלים רשימת מילים','לוחצים: כרטיסי עזר','כותבים מה רוצים')}
+  <div class="pwrap">${pbox('כרטיסיות למילים החדשות. בצד אחד המילה. בצד השני משפט קצר עם המילה.')}${gal([['cards-1','צד אחד: המילה'],['cards-2','צד שני: ההסבר']])}
+   <div class="fcx"><b class="fct">נסו: לוחצים והכרטיס מתהפך</b><button type="button" class="fcard" id="fcard"><span class="fcin"><span class="fcf" id="fcf"></span><span class="fcb" id="fcb"></span></span></button>
+    <div class="fcn"><button type="button" class="fcnav" data-d="-1" title="הקודם">${IC.prev}</button><span id="fcc"></span><button type="button" class="fcnav" data-d="1" title="הבא">${IC.next}</button></div></div></div>
+  ${mat('cards')}`,after:fcInit}),
+ files:()=>({t:'ערכות מאמרים לבניית שיעור',h:`<div class="allf kits"><p class="kitlead">בוחרים נושא, מעלים את שלושת המאמרים ל-NotebookLM, ובונים מהם שיעור.</p>${folder('מים במדבר',[fl('kits/water-1.txt','למה הגוף צריך מים'),fl('kits/water-2.txt','איך חוסכים מים בבית'),fl('kits/water-3.txt','הגמל במדבר')])}${folder('חיות בנגב',[fl('kits/animals-1.txt','היעל'),fl('kits/animals-2.txt','הצבי'),fl('kits/animals-3.txt','הנשר')])}${folder('הרגלים בריאים',[fl('kits/habits-1.txt','למה צריך לישון'),fl('kits/habits-2.txt','מסכים לפני השינה'),fl('kits/habits-3.txt','תנועה כל יום')])}</div>`}),
  pause:()=>({t:'הפסקה',h:`<div class="timer"><div class="t" id="tm">15:00</div><div class="tb"><button id="tmGo">התחלה</button><button class="sec" id="tmReset">מההתחלה</button></div></div>`,after:timerInit}),
  wheel:()=>({t:'גלגל ההגרלה',h:wheelHTML(),after:wheelInit}),
  products:()=>({t:'תוצרי השיעור',h:padHTML(),after:padInit}),
