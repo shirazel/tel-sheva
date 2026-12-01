@@ -792,6 +792,17 @@ a.fchip:hover{border-color:#E2448F;transform:translateY(-2px)}
 .rdform{gap:14px;justify-content:center}
 .rdft{font-size:30px;color:var(--c)}
 .rdform input.rdname,.rdform input.rdtitle{font:500 24px 'Heebo',sans-serif;border:2px solid #D9E4EA;border-radius:12px;padding:10px 16px;width:100%}
+.rdform input.rdlink,.rdform input.rdlbl{font:500 20px 'Heebo',sans-serif;border:2px solid #D9E4EA;border-radius:12px;padding:8px 14px}
+.rdform input.rdlink{width:100%;text-align:left}
+.rdform input.rdlbl{flex:1;min-width:200px}
+.rdlk{font-size:20px;color:var(--deep);font-weight:500}
+.rdlk label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.rdlk input[type=radio]{width:20px;height:20px;accent-color:var(--c)}
+.rdform{gap:10px}
+a.rdlnk{color:inherit;text-decoration:underline;text-decoration-color:var(--c);text-underline-offset:6px}
+a.rdlbtn{align-self:center;flex:0 0 auto;font:700 24px 'Heebo',sans-serif;background:var(--c);color:#fff;border-radius:999px;padding:8px 34px;text-decoration:none;margin-bottom:6px;box-shadow:0 4px 10px rgba(11,79,124,.2)}
+a.rdlbtn:hover{transform:translateY(-2px)}
+.raslide a.rdlbtn{font-size:30px;padding:10px 44px}
 .rdform input:focus{outline:0;border-color:var(--c)}
 .rdpickrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .rdpick{font-size:20px;color:var(--muted)}
@@ -968,14 +979,21 @@ function rdMedia(p){const im=padImgs(p)[0];if(im)return `<img class="rdimg" src=
  if(p.file){const t=p.fileType||'';if(/^audio\//.test(t))return `<div class="rdaud"><audio controls preload="none" src="${drivePlay(p.file)}"></audio></div>`;
   if(/^video\//.test(t)||t==='application/pdf')return `<iframe class="rdframe" src="${driveFrame(p.file)}" allow="autoplay" allowfullscreen></iframe>`;
   return `<a class="pcfile" href="${driveView(p.file)}" target="_blank" rel="noopener">${IC.file}<span>${esc(p.fileName||'קובץ')}</span></a>`}return ''}
+/* קישור בשקף: על הכותרת (טקסט) או על כפתור (צורה). הקישור נשמר בשדה link, וכפתור מסומן בשדה text כך: linkbtn:הכיתוב */
+function rdLink(p){const u=String(p.link||'').trim();return /^https?:\/\//i.test(u)?u:''}
+function rdIsBtn(p){return /^linkbtn:/.test(p.text||'')}
+function rdTitle(p){const u=rdLink(p),t=esc(p.title||'');return u&&t&&!rdIsBtn(p)?`<a class="rdlnk" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:t}
+function rdBtn(p){const u=rdLink(p);if(!u||(!rdIsBtn(p)&&p.title))return '';return `<a class="rdlbtn" href="${esc(u)}" target="_blank" rel="noopener">${esc(String(p.text||'').replace(/^linkbtn:/,'')||'לקישור')}</a>`}
 function rdDraw(){const box=document.getElementById('rdBox');if(!box)return;const r=ROOMS[RD.n],n=RD.posts.length,p=RD.posts[RD.i];box.style.setProperty('--c',r.c);
  const slide=RD.form?`<div class="rdform"><b class="rdft">שקף חדש</b>
    <input class="rdname" maxlength="40" placeholder="שמות חברי הצוות" value="${esc(lsGet('rdNames'+RD.n,''))}">
    <input class="rdtitle" maxlength="120" placeholder="כותרת השקף">
+   <input class="rdlink" maxlength="400" dir="ltr" placeholder="קישור (לא חובה)">
+   <div class="rdpickrow rdlk"><span>הקישור יהיה על:</span><label><input type="radio" name="rdlm" value="t" checked> הכותרת</label><label><input type="radio" name="rdlm" value="b"> כפתור</label><input class="rdlbl" maxlength="30" placeholder="מה כתוב על הכפתור"></div>
    <div class="rdpickrow"><label class="rdbtn2">הוספת תמונה<input class="rdimgin" type="file" accept="image/*" hidden></label><label class="rdbtn2">הוספת סרטון או פודקאסט<input class="rdfilein" type="file" accept="audio/*,video/*,.pdf" hidden></label></div>
    <span class="rdpick">תמונה, או קובץ וידאו / שמע עד 20MB</span>
    <div class="rdpickrow"><button type="button" class="rdbtn rdsave">הוספה למצגת</button><button type="button" class="rdbtn2 rdcancel">ביטול</button><span class="rdmsg"></span></div></div>`
-  :p?`<div class="rdslide"><b class="rdst">${esc(p.title||'')}</b><div class="rdmed">${rdMedia(p)}</div><span class="rdwho">${esc(p.name||'')}</span></div>`
+  :p?`<div class="rdslide"><b class="rdst">${rdTitle(p)}</b><div class="rdmed">${rdMedia(p)}</div>${rdBtn(p)}<span class="rdwho">${esc(p.name||'')}</span></div>`
   :`<div class="rdslide rdempty"><b class="rdst">${RD.loaded?'חדר מס׳ '+(RD.n+1):'טוען...'}</b><span class="rdhint">${RD.loaded?'עוד אין שקפים. לוחצים על הפלוס ומוסיפים שקף.':''}</span></div>`;
  box.innerHTML=`<div class="rdhd"><button type="button" class="rdbtn2 rdback">חזרה לדלתות</button><b>חדר ${RD.n+1} · ${esc(r.s)}</b><span class="rdcount">${n?`שקף ${RD.i+1} מתוך ${n}`:''}</span></div>
   <div class="rdbody"><div class="rdstage"><button type="button" class="rdnav" data-d="-1"${RD.i>0&&!RD.form?'':' disabled'}>${IC.prev}</button>${slide}<button type="button" class="rdnav" data-d="1"${RD.i<n-1&&!RD.form?'':' disabled'}>${IC.next}</button></div>
@@ -983,10 +1001,13 @@ function rdDraw(){const box=document.getElementById('rdBox');if(!box)return;cons
 function rdForm(){RD.form=true;RD.img=null;RD.file=null;rdDraw();const t=document.querySelector('.rdtitle');if(t)t.focus()}
 function rdSave(){const root=document.getElementById('roomsRoot'),msg=root.querySelector('.rdmsg'),btn=root.querySelector('.rdsave');
  const name=root.querySelector('.rdname').value.trim(),title=root.querySelector('.rdtitle').value.trim();
- if(!name){msg.textContent='כתבו את שמות חברי הצוות.';return}if(!title&&!RD.img&&!RD.file){msg.textContent='השקף ריק.';return}
+ let link=root.querySelector('.rdlink').value.trim();if(link&&!/^https?:\/\//i.test(link))link='https://'+link;
+ const asBtn=!!link&&root.querySelector('input[name=rdlm]:checked').value==='b',text=asBtn?'linkbtn:'+root.querySelector('.rdlbl').value.trim():'';
+ if(!name){msg.textContent='כתבו את שמות חברי הצוות.';return}if(!title&&!RD.img&&!RD.file&&!link){msg.textContent='השקף ריק.';return}
+ if(link&&!/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(link)){msg.textContent='הקישור לא תקין.';return}
  if(!IDEAS_API){msg.textContent='המצגת עוד לא מחוברת. נסו שוב בעוד רגע.';return}
  lsSet('rdNames'+RD.n,name);btn.disabled=true;msg.textContent=RD.file?'מעלה קובץ, זה לוקח רגע...':RD.img?'מעלה תמונה...':'שומר...';
- fetch(IDEAS_API,{method:'POST',body:JSON.stringify({action:'padAdd',board:rdBoard(RD.n),course:COURSE,post:{name,title,text:'',link:'',shelf:''},file:RD.file,images:RD.img?[{type:'image/jpeg',data:RD.img}]:[],image:RD.img?{type:'image/jpeg',data:RD.img}:null})})
+ fetch(IDEAS_API,{method:'POST',body:JSON.stringify({action:'padAdd',board:rdBoard(RD.n),course:COURSE,post:{name,title,text,link,shelf:''},file:RD.file,images:RD.img?[{type:'image/jpeg',data:RD.img}]:[],image:RD.img?{type:'image/jpeg',data:RD.img}:null})})
   .then(r=>r.json()).then(r=>{if(!r||!r.ok)throw new Error(r&&r.error||'שגיאה');RD.form=false;RD.img=null;RD.file=null;rdLoad(true)})
   .catch(e=>{msg.textContent='לא הצלחנו לשמור: '+e.message;btn.disabled=false})}
 /* ===== הקרנת כל המצגות: השקפים של כל החדרים ברצף, על כל המסך ===== */
@@ -1004,7 +1025,7 @@ function raDraw(){const el=raEl(),n=RA.list.length,x=RA.list[RA.i];
  const r=ROOMS[x.n],p=x.p;el.style.setProperty('--c',r.c);
  el.innerHTML=`<div class="ratop"><em>חדר ${x.n+1}</em><b>${esc(r.s)}</b><span class="rasp"></span><span class="racount">שקף ${RA.i+1} מתוך ${n}</span><button type="button" class="rafull" title="מסך מלא">${IC.full}</button><button type="button" class="rax" title="סגירה">×</button></div>
   <div class="ramain"><button type="button" class="ranav" data-d="-1"${RA.i>0?'':' disabled'}>${IC.prev}</button>
-   <div class="raslide"><b class="rast">${esc(p.title||'')}</b><div class="ramed">${rdMedia(p)}</div><span class="rawho">${esc(p.name||'')}</span></div>
+   <div class="raslide"><b class="rast">${rdTitle(p)}</b><div class="ramed">${rdMedia(p)}</div>${rdBtn(p)}<span class="rawho">${esc(p.name||'')}</span></div>
    <button type="button" class="ranav" data-d="1"${RA.i<n-1?'':' disabled'}>${IC.next}</button></div>`}
 document.addEventListener('keydown',e=>{if(!RA.on)return;if(e.key==='Escape'){raClose();return}if(e.key==='ArrowLeft'||e.key===' '){e.preventDefault();raGo(1)}else if(e.key==='ArrowRight'){e.preventDefault();raGo(-1)}});
 /* ===== כרטיסיות למידה: דוגמה שמתהפכת בלחיצה ===== */
