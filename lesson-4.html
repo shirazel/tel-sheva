@@ -1464,5 +1464,6 @@ addEventListener('resize',fit);fit();
 
 <script>/* העמוד לא זז: מחזיר כל גלילה למקום */
 (function(){const vp=document.getElementById('vp');const r=()=>{if(vp&&(vp.scrollTop||vp.scrollLeft)){vp.scrollTop=0;vp.scrollLeft=0}if(scrollX||scrollY)scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0};addEventListener('scroll',e=>{if(e.target===document||e.target===vp||e.target===document.body||e.target===document.documentElement)r()},true);addEventListener('resize',r);r()})();</script>
+<script>/* סגירת חלון דוגמה מחזירה לחלון האפשרויות */(function(){const EX=['textvid','startend','mix'];let cur='';const o=openWin;openWin=function(k,x){cur=k;return o(k,x)};const c=closeWin;closeWin=function(){if(EX.includes(cur)){openWin('ways');return}cur='';return c()}})();</script>
 </body>
 </html>
