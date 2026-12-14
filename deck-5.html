@@ -343,6 +343,11 @@ h2{font-size:84px}
 
 
 .s.sec.end h2{font-size:170px}
+
+/* שקף סיום: מורה עם גביע */
+.s.end .endimg{position:absolute;left:70px;top:50%;transform:translateY(-50%);width:auto!important;height:720px!important;border:0;background:none}
+.s.end .endimg::before{content:'';position:absolute;inset:4% -18%;background:radial-gradient(circle,rgba(169,220,92,.55) 0%,rgba(43,163,198,.55) 32%,rgba(43,163,198,.18) 52%,rgba(29,56,85,0) 70%);filter:blur(10px);z-index:0}
+.s.end .endimg img{position:relative;z-index:1;height:100%;width:auto;filter:drop-shadow(0 16px 30px rgba(0,0,0,.35))}
 </style>
 </head>
 <body>
@@ -396,7 +401,7 @@ const SLIDES=[
  {k:'share',h:'אפשרויות השיתוף',paths:[
    {t:'הכי מהיר',c:'#22D3EE',h:'קישור מג׳ימיני',flow:['שיתוף','העתקת הקישור']},
    {t:'אתר משלנו',c:'#8B5CF6',h:'שמירה כ-HTML',flow:['העתקת התוכן','העלאה לגוגל סייט','פרסום']}]},
- {k:'end',n:'03',h:'בואו נתחיל',sub:'בהצלחה!',flow:[]}
+ {k:'end',n:'03',h:'בואו נתחיל',sub:'בהצלחה!',img:'assets/lesson5/end.png',flow:[]}
 ];
 
 /* ============ בונים את השקופיות ============ */
@@ -436,7 +441,7 @@ const R={
  books:d=>`<section class="s topic"><div class="txt"><span class="chip">${d.chip}</span><h2>${d.h}</h2><p class="what">${d.what}</p></div>
    <div class="books">${d.books.map(b=>`<a class="book" href="${b.u}" target="_blank" rel="noopener" style="--a:${b.a};--b:${b.b}"><span class="cv"><svg viewBox="0 0 24 24">${b.e}</svg></span><b>${b.t}</b></a>`).join('')}</div></section>`,
  models:d=>`<section class="s models"><h2>${d.h}</h2><div class="mgrid">${d.items.map(m=>`<div class="mcard glass" style="--c:${m.c}"><span class="best">// ${m.best}</span><div class="nm">${m.nm}</div><h3>${m.h}</h3><p>${m.p}</p></div>`).join('')}</div></section>`,
- end:d=>`<section class="s sec end">${d.n?`<div class="num">// ${d.n}</div>`:''}<h2 class="grad">${d.h}</h2>${d.sub?`<p class="lead">${d.sub}</p>`:''}${d.img?`<div class="stimg endimg"><span>מקום לתמונה</span><img src="${d.img}" alt="" onerror="this.remove()"></div>`:''}${d.flow.length?`<div class="flow">${d.flow.map((x,i)=>`${i?'<i>&larr;</i>':''}<span class="glass">${x}</span>`).join('')}</div>`:''}
+ end:d=>`<section class="s sec end">${d.n?`<div class="num">// ${d.n}</div>`:''}<h2 class="grad">${d.h}</h2>${d.sub?`<p class="lead">${d.sub}</p>`:''}${d.img?`<div class="endimg"><img src="${d.img}" alt=""></div>`:''}${d.flow.length?`<div class="flow">${d.flow.map((x,i)=>`${i?'<i>&larr;</i>':''}<span class="glass">${x}</span>`).join('')}</div>`:''}
    <div class="sig">© שירה רוט זליקוביץ · הוראה יצירתית עם AI · <a href="https://wa.me/972523930628" target="_blank" rel="noopener">ווטסאפ</a> · <a href="https://www.lomdot.org/" target="_blank" rel="noopener">להזמנת סדנאות</a></div></section>`
 };
 document.getElementById('slides').innerHTML=SLIDES.map(d=>R[d.k](d)).join('');
