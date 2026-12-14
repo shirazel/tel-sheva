@@ -913,6 +913,7 @@ const frame=u=>`<iframe src="${u}" allowfullscreen allow="fullscreen; clipboard-
 /* תמונות לדוגמה: שמים קובץ בתיקייה assets/lesson4 בשם שמופיע כאן, והוא מופיע בחלון */
 const IMG='assets/lesson5/';
 const RAFFLE=''; // הקישור לאתר ההגרלה שנבנה בג׳ימיני
+const MEETFORM='https://docs.google.com/forms/d/e/1FAIpQLSfrDKJEtgBRMCinMvlGExTatfA5Og2tELjv4zOmii3DpbOSaw/viewform'; // טופס הכירות בכיתה
 const DECK5='deck-5.html'; // המצגת העיונית: ממורה למפתח
 const gal=(items,cls='')=>`<div class="gal ${cls}" style="--n:${items.length}">${items.map(([f,c],i)=>`<figure class="fig">${i?'<span class="arr">&larr;</span>':''}<figcaption class="cap">${c}</figcaption><div class="ph"><img src="${IMG+f}.jpg" alt="" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><em>מקום לתמונה<br><small>${f}.jpg</small></em></div></figure>`).join('')}</div>`;
 /* ===== שיעור 3: תיקיות חומרים ===== */
@@ -1036,6 +1037,7 @@ const WIN={
  raffle:()=>({t:'הגרלה כיתתית',u:RAFFLE,h:`
   <div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center">
    <div style="font-size:34px;font-weight:700;color:var(--ink)">מי שעולה בהגרלה, עונה על שאלה לשיתוף</div>
+   <a href="${MEETFORM}" target="_blank" rel="noopener" style="font:700 30px Heebo,sans-serif;color:#fff;background:var(--blue,#2B78C5);border-radius:999px;padding:16px 44px;text-decoration:none">טופס הכירות בכיתה</a>
    ${RAFFLE?`<a href="${RAFFLE}" target="_blank" rel="noopener" style="font:700 30px Heebo,sans-serif;color:var(--ink);background:var(--yellow);border-radius:999px;padding:16px 44px;text-decoration:none">לפתיחת ההגרלה</a>`:'<div class="empty" style="height:auto">הקישור להגרלה יופיע כאן</div>'}
   </div>`}),
  deck:()=>({t:'מצגת: ממורה למפתח',u:DECK5,f:true,h:frame(DECK5)}),
