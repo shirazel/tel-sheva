@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הקלטה קולית</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:'Heebo',sans-serif;color:#E8FFFB;display:flex;align-items:center;justify-content:center;padding:24px;
+  background:radial-gradient(60% 70% at 85% 15%,rgba(255,20,147,.10),transparent 70%),radial-gradient(60% 70% at 10% 90%,rgba(0,255,200,.08),transparent 70%),#030305}
+.card{width:min(1600px,92%);padding:56px 50px 70px;border-radius:28px;background:rgba(14,10,16,.85);border:1px solid rgba(255,20,147,.25);
+  box-shadow:0 0 40px rgba(0,255,200,.12),0 0 80px rgba(255,20,147,.10),inset 0 0 30px rgba(255,20,147,.05);display:flex;flex-direction:column;align-items:center;gap:26px}
+h1{margin:0;font-size:24px;font-weight:500;letter-spacing:.12em;color:#CFFFF6;text-shadow:0 0 12px rgba(0,255,200,.6)}
+.time{font-size:32px;font-weight:400;margin-top:-12px;color:#FF1493;text-shadow:0 0 14px rgba(255,20,147,.8);direction:ltr;font-variant-numeric:tabular-nums}
+.rec{width:110px;height:110px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle,rgba(255,20,147,.25),transparent 70%);display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.rec:hover{transform:scale(1.05)}
+.rec i{width:56px;height:56px;border-radius:50%;background:#FF1493;box-shadow:0 0 22px #FF1493,0 0 50px rgba(255,20,147,.6);transition:all .2s}
+.rec.on i{width:42px;height:42px;border-radius:10px;animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 34px #FF1493,0 0 80px rgba(255,20,147,.9)}}
+.panel{width:100%;min-height:124px;border-radius:18px;border:1px solid rgba(0,255,200,.22);background:rgba(0,0,0,.45);box-shadow:inset 0 0 22px rgba(0,255,200,.06);padding:16px 18px;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center}
+.status{color:#9AA7A5;font-size:18px}
+.item{width:100%;display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,20,147,.18)}
+.item b{color:#FF7BC2;font-weight:500;min-width:92px}
+.item audio{flex:1;height:38px;filter:invert(1) hue-rotate(160deg) saturate(1.4)}
+.item button{background:none;border:1px solid rgba(0,255,200,.35);color:#9FF5E5;border-radius:999px;padding:5px 14px;font:500 15px Heebo;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>הקלטה קולית</h1>
+  <div class="time" id="time">00:00</div>
+  <button class="rec" id="rec" type="button" aria-label="התחלת הקלטה"><i></i></button>
+  <div class="panel" id="panel"><div class="status" id="status">מוכן להקלטה</div></div>
+</div>
+<script>
+const recBtn=document.getElementById('rec'),timeEl=document.getElementById('time'),panel=document.getElementById('panel'),statusEl=document.getElementById('status');
+let mr=null,chunks=[],t0=0,tick=null,n=0;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+recBtn.onclick=async()=>{
+  if(mr&&mr.state==='recording'){mr.stop();return}
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    mr=new MediaRecorder(stream);chunks=[];
+    mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+    mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());clearInterval(tick);recBtn.classList.remove('on');recBtn.setAttribute('aria-label','התחלת הקלטה');
+      const blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'}),url=URL.createObjectURL(blob);n++;
+      statusEl.textContent='אפשר להקליט שוב';
+      const it=document.createElement('div');it.className='item';
+      it.innerHTML=`<b>הקלטה ${n} · ${timeEl.textContent}</b><audio controls src="${url}"></audio><button type="button">מחיקה</button>`;
+      it.querySelector('button').onclick=()=>{URL.revokeObjectURL(url);it.remove()};
+      panel.insertBefore(it,statusEl.nextSibling);timeEl.textContent='00:00'};
+    mr.start();t0=Date.now();recBtn.classList.add('on');recBtn.setAttribute('aria-label','עצירת הקלטה');statusEl.textContent='מקליטים...';
+    tick=setInterval(()=>timeEl.textContent=fmt(Math.floor((Date.now()-t0)/1000)),250);
+  }catch(e){statusEl.textContent='צריך לאשר גישה למיקרופון'}
+};
+</script>
+</body>
+</html>

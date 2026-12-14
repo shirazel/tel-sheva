@@ -271,9 +271,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#EEF4F6;font-family:'H
 .panel.light .row.white .ic svg{width:26px;height:26px}
 .list:empty{display:none}
 /* חלון בגובה התוכן, בלי שטח ריק */
-.box{height:auto;max-height:800px}
-.box:has(.content.frame),.box:has(.timer){height:800px}
-.content{flex:0 1 auto}
+.box{height:800px;max-height:800px}
+.content{flex:1 1 auto}
 .box:has(.content.frame) .content,.box:has(.timer) .content{flex:1}
 .panel.light{gap:12px}
 /* יותר חי, כמו המקור */
@@ -865,6 +864,7 @@ a.rdlbtn:hover{transform:translateY(-2px)}
       <div class="phead">חלק 1 · מצרכן ליוצר</div>
       <div role="button" tabindex="0" data-move class="act" data-open="raffle"><span class="art"><svg class="a" viewBox="0 0 64 64"><g transform="translate(32 35)"><path d="M0 0L0-26A26 26 0 0 1 22.5-13z" fill="#E2448F"/><path d="M0 0L22.5-13A26 26 0 0 1 22.5 13z" fill="#FFC83D"/><path d="M0 0L22.5 13A26 26 0 0 1 0 26z" fill="#3DBE7A"/><path d="M0 0L0 26A26 26 0 0 1-22.5 13z" fill="#2B78C5"/><path d="M0 0L-22.5 13A26 26 0 0 1-22.5-13z" fill="#7A5BD6"/><path d="M0 0L-22.5-13A26 26 0 0 1 0-26z" fill="#FA7548"/><circle r="5" fill="#fff"/></g><path d="M27 2h10l-5 9z" fill="#2F3437"/></svg></span><span data-edit>הגרלה כיתתית<small>שאלה לשיתוף</small></span></div>
       <div role="button" tabindex="0" data-move class="act" data-open="examples"><span class="art"><svg class="a" viewBox="0 0 64 64"><rect x="4" y="8" width="26" height="22" rx="4" fill="#2B78C5"/><path d="M12 15l-4 4 4 4M22 15l4 4-4 4" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="34" y="8" width="26" height="22" rx="4" fill="#FFC83D"/><circle cx="47" cy="19" r="6" fill="#fff"/><rect x="4" y="34" width="26" height="22" rx="4" fill="#E2448F"/><path d="M10 50l6-8 4 5 3-3 4 6z" fill="#fff"/><rect x="34" y="34" width="26" height="22" rx="4" fill="#3DBE7A"/><path d="M40 50V44M46 50V40M52 50V46" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><span data-edit>דוגמאות לתוצרי פיתוח<small>נבנו בשיחה עם הבינה</small></span></div>
+      <div role="button" tabindex="0" data-move class="act y" data-open="apps"><span class="art"><svg class="a" viewBox="0 0 64 64"><rect x="18" y="4" width="28" height="56" rx="6" fill="#2F3437"/><rect x="21" y="10" width="22" height="42" rx="2" fill="#9FDCF5"/><rect x="24" y="14" width="7" height="7" rx="2" fill="#E2448F"/><rect x="33" y="14" width="7" height="7" rx="2" fill="#FFC83D"/><rect x="24" y="24" width="7" height="7" rx="2" fill="#3DBE7A"/><rect x="33" y="24" width="7" height="7" rx="2" fill="#7A5BD6"/><path d="M50 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FA7548"/><path d="M10 36l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#FFC83D"/></svg></span><span data-edit>בואו נקפוץ למים<small>מכשיר להקלטה קולית</small></span></div>
       <div role="button" tabindex="0" data-move class="act" data-open="spec"><span class="art"><svg class="a" viewBox="0 0 64 64"><rect x="10" y="6" width="40" height="52" rx="6" fill="#fff" stroke="#2B78C5" stroke-width="3"/><rect x="22" y="2" width="16" height="9" rx="3" fill="#2B78C5"/><circle cx="20" cy="24" r="3" fill="#3DBE7A"/><path d="M27 24h15" stroke="#9FDCF5" stroke-width="3.5" stroke-linecap="round"/><circle cx="20" cy="35" r="3" fill="#FFC83D"/><path d="M27 35h15" stroke="#9FDCF5" stroke-width="3.5" stroke-linecap="round"/><circle cx="20" cy="46" r="3" fill="#E2448F"/><path d="M27 46h11" stroke="#9FDCF5" stroke-width="3.5" stroke-linecap="round"/><circle cx="50" cy="48" r="11" fill="#FA7548"/><path d="M50 42v7l4 2" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></span><span data-edit>אפיון<small>ה-AI שואל, אנחנו עונים</small></span></div>
     </div>
     <div class="panel light">
@@ -877,7 +877,6 @@ a.rdlbtn:hover{transform:translateY(-2px)}
     </div>
     <div class="panel blue">
       <div class="phead">חלק 2 · מפתחים</div>
-      <div role="button" tabindex="0" data-move class="act y" data-open="apps"><span class="art"><svg class="a" viewBox="0 0 64 64"><rect x="18" y="4" width="28" height="56" rx="6" fill="#2F3437"/><rect x="21" y="10" width="22" height="42" rx="2" fill="#9FDCF5"/><rect x="24" y="14" width="7" height="7" rx="2" fill="#E2448F"/><rect x="33" y="14" width="7" height="7" rx="2" fill="#FFC83D"/><rect x="24" y="24" width="7" height="7" rx="2" fill="#3DBE7A"/><rect x="33" y="24" width="7" height="7" rx="2" fill="#7A5BD6"/><path d="M50 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FA7548"/><path d="M10 36l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#FFC83D"/></svg></span><span data-edit>בואו נקפוץ למים<small>מכשיר להקלטה קולית</small></span></div>
       <div role="button" tabindex="0" data-move class="act" data-open="pause"><span class="art"><svg class="a" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#FFE3D6"/><path d="M14 28h30v10a12 12 0 0 1-12 12h-6a12 12 0 0 1-12-12z" fill="#FA7548"/><path d="M44 31h3a6 6 0 0 1 0 12h-4" fill="none" stroke="#FA7548" stroke-width="4"/><path d="M22 10c-3 4 3 6 0 10M30 10c-3 4 3 6 0 10M38 10c-3 4 3 6 0 10" stroke="#B5BEC3" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="12" y="50" width="34" height="4" rx="2" fill="#E25C30"/></svg></span><span data-edit>הפסקה<small>רבע שעה</small></span></div>
       <div role="button" tabindex="0" data-move class="act y" data-open="share"><span class="art"><svg class="a" viewBox="0 0 64 64"><circle cx="46" cy="14" r="9" fill="#2B78C5"/><circle cx="16" cy="32" r="9" fill="#E2448F"/><circle cx="46" cy="50" r="9" fill="#3DBE7A"/><path d="M24 28l14-9M24 36l14 9" stroke="#2F3437" stroke-width="3.5" stroke-linecap="round"/></svg></span><span data-edit>שיתוף ופרסום<small>קישור או אתר</small></span></div>
       <div role="button" tabindex="0" data-move class="act y" data-open="claude"><span class="art"><svg class="a" viewBox="0 0 64 64"><rect x="6" y="16" width="44" height="34" rx="6" fill="#2B78C5"/><rect x="18" y="10" width="16" height="8" rx="3" fill="#2B78C5"/><circle cx="28" cy="33" r="10" fill="#fff"/><circle cx="28" cy="33" r="5" fill="#9FDCF5"/><path d="M52 6l2.5 6 6 2.5-6 2.5L52 23l-2.5-6-6-2.5 6-2.5z" fill="#FA7548"/></svg></span><span data-edit>בונים בקלוד<small>משחק מתוך תמונה</small></span></div>
@@ -1069,14 +1068,7 @@ const WIN={
   ${steps('מצלמים דף עבודה, עמוד מהספר או ציור','מצרפים את התמונה לקלוד','מבקשים משחק','משתפים בקישור')}
   ${pbox('צירפתי תמונה של דף עבודה. בנה ממנו משחק אינטראקטיבי לכיתה שלי, עם המילים שבדף. פונט ברור, עברית תקינה ללא שגיאות.','',1)}
   ${tryIt('בונים משחק מתמונה אחת.','https://claude.ai','לפתיחת Claude')}`}),
- apps:()=>({t:'בואו נקפוץ למים',h:`
-  <div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center">
-   <div style="font-size:52px;font-weight:800;color:var(--deep)">צרו מכשיר להקלטה קולית</div>
-   <div style="display:flex;gap:18px;flex-wrap:wrap;justify-content:center">
-    <a href="https://share.gemini.google/eRtLd789enIc" target="_blank" rel="noopener" style="font:700 28px Heebo,sans-serif;color:var(--ink);background:var(--yellow);border-radius:999px;padding:14px 40px;text-decoration:none">המכשיר שלי</a>
-    <a href="${GEMINI}" target="_blank" rel="noopener" style="font:700 28px Heebo,sans-serif;color:#fff;background:var(--blue);border-radius:999px;padding:14px 40px;text-decoration:none">לפתיחת Gemini</a>
-   </div>
-  </div>`}),
+ apps:()=>({t:'בואו נקפוץ למים · צרו מכשיר להקלטה קולית',u:'https://share.gemini.google/eRtLd789enIc',f:true,h:`<iframe src="recorder.html" allow="microphone; fullscreen"></iframe>`}),
  share:()=>({t:'שיתוף ופרסום',h:`
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
    <div style="background:#F3F9FD;border-radius:20px;padding:24px 28px"><b style="font-size:30px;color:var(--deep)">קישור מג׳ימיני</b>${steps('שיתוף','העתקת הקישור')}</div>
