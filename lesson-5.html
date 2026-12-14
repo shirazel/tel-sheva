@@ -879,6 +879,7 @@ a.rdlbtn:hover{transform:translateY(-2px)}
     </div>
     <div class="panel light">
       <h2>מתחם צפייה ומשאבים</h2>
+      <div role="button" tabindex="0" data-move class="mrow wh" data-open="rec"><span class="art"><svg class="a" viewBox="0 0 64 64"><rect x="6" y="18" width="36" height="28" rx="6" fill="#FF3B3B"/><path d="M42 28l16-9v26l-16-9z" fill="#C81E1E"/><circle cx="16" cy="26" r="3" fill="#fff"/></svg></span><span data-edit>הקלטת השיעור</span></div>
       <div role="button" tabindex="0" data-move class="mrow wh" data-open="deck"><span class="art"><svg class="a" viewBox="0 0 64 64"><rect x="4" y="8" width="56" height="36" rx="6" fill="#0E1433"/><path d="M12 34l10-10 7 6 8-9 15 13" stroke="#22D3EE" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="18" r="4" fill="#8B5CF6"/><path d="M32 44v8M22 58l10-6 10 6" stroke="#2F3437" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-edit>מצגת: ממורה למפתח</span></div>
       <a class="mrow" href="https://gemini.google.com/" target="_blank" rel="noopener"><span class="art"><svg class="a" viewBox="0 0 64 64"><path d="M32 4c2 15 13 26 28 28-15 2-26 13-28 28-2-15-13-26-28-28C19 30 30 19 32 4z" fill="#4C8DF6"/></svg></span><span>כניסה ל-Gemini</span></a>
       <a class="mrow" href="https://sites.google.com/" target="_blank" rel="noopener"><span class="art"><svg class="a" viewBox="0 0 64 64"><rect x="8" y="4" width="48" height="56" rx="6" fill="#7A5BD6"/><rect x="16" y="14" width="32" height="10" rx="2" fill="#fff"/><rect x="16" y="30" width="14" height="20" rx="2" fill="#C9B8F5"/><path d="M34 32h14M34 40h14M34 48h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><span>כניסה לגוגל סייט</span></a>
@@ -908,7 +909,7 @@ a.rdlbtn:hover{transform:translateY(-2px)}
 /* ===== הגדרות ===== */
 const SESSION='5';
 const SHEET_ID='1jZSeNE40Kd5q3K09NQ1xOOg1wJtwcPlyOx9acNoUfdg'; // משאבים, הקלטה ומשוב נלקחים מהגיליון
-const LINKS={ideas:'',drive:'',padlet:'',feedback:'',deck:'',rec:''}; // מפגש פרונטלי, אין הקלטה
+const LINKS={ideas:'',drive:'',padlet:'',feedback:'',deck:'',rec:''}; // rec = קישור להקלטה (יוטיוב)
 const EXTRA=[]; // משאבים נוספים
 const GEMINI='https://gemini.google.com';
 const WHEEL='https://wheelofnames.com/';
@@ -1102,7 +1103,7 @@ const WIN={
  pause:()=>({t:'הפסקה',h:`<div class="timer"><div class="t" id="tm">15:00</div><div class="tb"><button id="tmGo">התחלה</button><button class="sec" id="tmReset">מההתחלה</button></div></div>`,after:timerInit}),
  wheel:()=>({t:'גלגל ההגרלה',h:wheelHTML(),after:wheelInit}),
  products:()=>({t:'תוצרי השיעור',h:padHTML(),after:padInit}),
- rec:()=>({t:'הקלטת השיעור',h:'<div class="empty">אין הקלטה למפגש הזה</div>'}),
+ rec:()=>{const id=ytId(LINKS.rec);return id?{t:'הקלטת השיעור',u:'https://youtu.be/'+id,f:true,h:frame('https://www.youtube-nocookie.com/embed/'+id+'?rel=0')}:{t:'הקלטת השיעור',u:LINKS.rec,f:!!LINKS.rec,h:LINKS.rec?frame(LINKS.rec):'<div class="empty">ההקלטה תעלה כאן אחרי המפגש</div>'}},
  ytwatch:(el)=>({t:el.dataset.title||'סרטון',u:'https://youtu.be/'+el.dataset.vid,f:true,h:frame('https://www.youtube-nocookie.com/embed/'+el.dataset.vid+'?autoplay=1&rel=0')}),
  learned:()=>({t:'מה למדנו',h:`<ul class="learned"><li>מצרכן ליוצר: המחסומים שנפלו</li><li>מנהלים צוות של מתכנתים</li><li>אפיון: ה-AI כיועץ</li><li>בונים אפליקציה מפרומפט</li><li>לדייק, לדייק, לדייק</li><li>משתפים: קישור או אתר</li></ul>`}),
  feedback:()=>{const u=LINKS.feedback?LINKS.feedback.replace('{מפגש}',SESSION):'';const e=u&&u.includes('docs.google.com/forms')?u+(u.includes('?')?'&':'?')+'embedded=true':u;return {t:'משוב על המפגש',u,f:!!u,h:u?frame(e):'<div class="empty">טופס המשוב יופיע כאן</div>'}}
