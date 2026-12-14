@@ -167,6 +167,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#EEF4F6;font-family:'H
 
 .trybtn{display:inline-flex;margin:14px 0 0 12px}
 .trybtn a{font:700 22px Heebo,sans-serif;color:#fff;background:var(--blue);border-radius:999px;padding:10px 26px;text-decoration:none}
+
+/* חלונות עם פרומפט ארוך: נכנס בלי גלילה */
+.content:has(.trybtn) .pbox p{font-size:24px;line-height:1.45}
+.content:has(.trybtn){padding-bottom:30px}
+.trybtn{margin-top:16px}
 </style>
 <style>
 /* בלי שטח לבן ריק: התיבה בגודל התוכן, והרובריקות ממלאות */
