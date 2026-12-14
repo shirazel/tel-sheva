@@ -271,7 +271,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#EEF4F6;font-family:'H
 .panel.light .row.white .ic svg{width:26px;height:26px}
 .list:empty{display:none}
 /* חלון בגובה התוכן, בלי שטח ריק */
-.box{height:800px;max-height:800px}
+.box{height:auto;min-height:540px;max-height:800px}
+.box:has(.content.frame),.box:has(.timer){height:800px}
 .content{flex:1 1 auto}
 .box:has(.content.frame) .content,.box:has(.timer) .content{flex:1}
 .panel.light{gap:12px}
