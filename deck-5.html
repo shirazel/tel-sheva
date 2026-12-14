@@ -329,6 +329,16 @@ h2{font-size:84px}
 
 .tgrid.g4 .tcard .ic{background:rgba(169,220,92,.16);border-color:rgba(169,220,92,.6)}
 .tgrid.g4 .tcard .ic svg{stroke:#A9DC5C;stroke-width:2.2}
+
+.endsub{font:700 64px Heebo,sans-serif;color:#fff;margin:6px 0 10px}
+
+.s.end{position:relative}
+.endimg{position:absolute;left:90px;top:50%;transform:translateY(-50%);width:560px;height:520px;aspect-ratio:auto}
+.endimg:has(img){height:600px;width:640px}
+
+.end:has(.endimg) h2{font-size:130px!important}
+.end:has(.endimg) h2.endsub{font-size:96px!important;margin:0 0 20px}
+.endimg{left:70px;width:500px!important;height:500px!important}
 </style>
 </head>
 <body>
@@ -382,7 +392,7 @@ const SLIDES=[
  {k:'share',h:'אפשרויות השיתוף',paths:[
    {t:'הכי מהיר',c:'#22D3EE',h:'קישור מג׳ימיני',flow:['שיתוף','העתקת הקישור']},
    {t:'אתר משלנו',c:'#8B5CF6',h:'שמירה כ-HTML',flow:['העתקת התוכן','העלאה לגוגל סייט','פרסום']}]},
- {k:'end',h:'מתחילים',flow:['אפיון','פרומפט','לדייק','לשתף']}
+ {k:'end',h:'בואו נתחיל!',sub:'בהצלחה!!',img:'assets/lesson5/end.png',flow:['אפיון','פרומפט','לדייק','לשתף']}
 ];
 
 /* ============ בונים את השקופיות ============ */
@@ -422,7 +432,7 @@ const R={
  books:d=>`<section class="s topic"><div class="txt"><span class="chip">${d.chip}</span><h2>${d.h}</h2><p class="what">${d.what}</p></div>
    <div class="books">${d.books.map(b=>`<a class="book" href="${b.u}" target="_blank" rel="noopener" style="--a:${b.a};--b:${b.b}"><span class="cv"><svg viewBox="0 0 24 24">${b.e}</svg></span><b>${b.t}</b></a>`).join('')}</div></section>`,
  models:d=>`<section class="s models"><h2>${d.h}</h2><div class="mgrid">${d.items.map(m=>`<div class="mcard glass" style="--c:${m.c}"><span class="best">// ${m.best}</span><div class="nm">${m.nm}</div><h3>${m.h}</h3><p>${m.p}</p></div>`).join('')}</div></section>`,
- end:d=>`<section class="s end"><h2 class="grad">${d.h}</h2><div class="flow">${d.flow.map((x,i)=>`${i?'<i>&larr;</i>':''}<span class="glass">${x}</span>`).join('')}</div>
+ end:d=>`<section class="s end"><h2 class="grad">${d.h}</h2>${d.sub?`<h2 class="grad endsub">${d.sub}</h2>`:''}${d.img?`<div class="stimg endimg"><span>מקום לתמונה</span><img src="${d.img}" alt="" onerror="this.remove()"></div>`:''}<div class="flow">${d.flow.map((x,i)=>`${i?'<i>&larr;</i>':''}<span class="glass">${x}</span>`).join('')}</div>
    <div class="sig">© שירה רוט זליקוביץ · הוראה יצירתית עם AI · <a href="https://wa.me/972523930628" target="_blank" rel="noopener">ווטסאפ</a> · <a href="https://www.lomdot.org/" target="_blank" rel="noopener">להזמנת סדנאות</a></div></section>`
 };
 document.getElementById('slides').innerHTML=SLIDES.map(d=>R[d.k](d)).join('');
