@@ -883,6 +883,7 @@ a.rdlbtn:hover{transform:translateY(-2px)}
     </div>
     <div class="panel blue">
       <div class="phead">חלק 2 · מפתחים</div>
+      <div role="button" tabindex="0" data-move class="act y" data-open="gembuild"><span class="art"><svg class="a" viewBox="0 0 64 64"><path d="M32 4c2 15 13 26 28 28-15 2-26 13-28 28-2-15-13-26-28-28 15-2 26-13 28-28z" fill="#4C8DF6"/><path d="M50 4l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FA7548"/></svg></span><span data-edit>בונים בג'מיני<small>Canvas, תמונה ושיתוף</small></span></div>
       <div role="button" tabindex="0" data-move class="act" data-open="pause"><span class="art"><svg class="a" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#FFE3D6"/><path d="M14 28h30v10a12 12 0 0 1-12 12h-6a12 12 0 0 1-12-12z" fill="#FA7548"/><path d="M44 31h3a6 6 0 0 1 0 12h-4" fill="none" stroke="#FA7548" stroke-width="4"/><path d="M22 10c-3 4 3 6 0 10M30 10c-3 4 3 6 0 10M38 10c-3 4 3 6 0 10" stroke="#B5BEC3" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="12" y="50" width="34" height="4" rx="2" fill="#E25C30"/></svg></span><span data-edit>הפסקה<small>רבע שעה</small></span></div>
       <div role="button" tabindex="0" data-move class="act y" data-open="share"><span class="art"><svg class="a" viewBox="0 0 64 64"><circle cx="46" cy="14" r="9" fill="#2B78C5"/><circle cx="16" cy="32" r="9" fill="#E2448F"/><circle cx="46" cy="50" r="9" fill="#3DBE7A"/><path d="M24 28l14-9M24 36l14 9" stroke="#2F3437" stroke-width="3.5" stroke-linecap="round"/></svg></span><span data-edit>שיתוף ופרסום<small>קישור או אתר</small></span></div>
       <div role="button" tabindex="0" data-move class="act y" data-open="claude"><span class="art"><svg class="a" viewBox="0 0 64 64"><rect x="6" y="16" width="44" height="34" rx="6" fill="#2B78C5"/><rect x="18" y="10" width="16" height="8" rx="3" fill="#2B78C5"/><circle cx="28" cy="33" r="10" fill="#fff"/><circle cx="28" cy="33" r="5" fill="#9FDCF5"/><path d="M52 6l2.5 6 6 2.5-6 2.5L52 23l-2.5-6-6-2.5 6-2.5z" fill="#FA7548"/></svg></span><span data-edit>בונים בקלוד<small>משחק מתוך תמונה</small></span></div>
@@ -1070,6 +1071,16 @@ const WIN={
   ${pbox('אני מורה לעברית מדוברת ורוצה לבנות משחק לכיתה שלי.<br>שאל אותי עד 8 שאלות קצרות, אחת בכל פעם, כדי לאפיין את המשחק:<br>מי התלמידים (גיל ורמת עברית), מה לומדים ובאילו מילים (או שתציע לי),<br>איך משחקים, מה קורה כשמצליחים או טועים,<br>מי מפעיל את המשחק ועל איזה מסך (אני מול הכיתה, או כל תלמיד במכשיר שלו),<br>האם צריך קול (הקראה, או הקלטה של התלמידים), ניקוד, או הוראות גם בערבית,<br>והאם הבינה צריכה לעבוד בזמן המשחק (למשל ליצור שאלות חדשות או לבדוק תשובה).<br>לפי התשובות, המלץ לי איך לשתף: קישור שיתוף מג׳ימיני, או קובץ HTML להטמעה בגוגל סייט (רק למשחק בלי קול ובלי בינה בזמן המשחק). הסבר במשפט למה.<br>בסוף הצע שם קצר למשחק, כתוב סיכום אפיון של 2-3 שורות, ואחריו פרומפט מסודר לבניית המשחק. כלול בפרומפט: פונט ברור, עברית תקינה ללא שגיאות.','',1)}
   ${tryIt('מאפיינים משחק אחד לכיתה שלכם.',GEMINI)}
   <div class="trybtn"><a href="${SPECDOC}" target="_blank" rel="noopener">לקובץ המשותף</a></div>`}),
+ gembuild:()=>({t:'בונים בג׳ימיני',h:`
+  ${steps('מדביקים את הפרומפט מהאפיון','בוחרים Canvas','מצרפים תמונה (אם רוצים)','שולחים')}
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px">
+   <div style="background:#F3F9FD;border-radius:20px;padding:22px 26px"><b style="font-size:30px;color:var(--deep)">משתפים</b>
+    <div style="font-size:25px;line-height:1.6;margin-top:10px;color:var(--ink)"><b>שיתוף ← קישור:</b> לכל משחק, גם עם קול ובינה.<br><b>הורדה כקובץ HTML:</b> להטמעה בגוגל סייט, למשחק בלי קול ובלי בינה.</div></div>
+   <div style="background:#FFF4EE;border-radius:20px;padding:22px 26px"><b style="font-size:30px;color:var(--deep)">יש שגיאה?</b>
+    <div style="font-size:25px;line-height:1.6;margin-top:10px;color:var(--ink)">לא מתייאשים. כותבים לג׳ימיני מה לא עובד ומבקשים לתקן.</div>
+    ${pbox('המשחק לא עובד: [מה קרה]. תקן בבקשה.','',1)}</div>
+  </div>
+  ${tryIt('',GEMINI)}`}),
  claude:()=>({t:'בונים בקלוד מתוך תמונה',h:`
   ${steps('מצלמים דף עבודה, עמוד מהספר או ציור','מצרפים את התמונה לקלוד','מבקשים משחק','משתפים בקישור')}
   ${pbox('צירפתי תמונה של דף עבודה. בנה ממנו משחק אינטראקטיבי לכיתה שלי, עם המילים שבדף. פונט ברור, עברית תקינה ללא שגיאות.','',1)}
