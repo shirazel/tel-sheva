@@ -914,6 +914,7 @@ const frame=u=>`<iframe src="${u}" allowfullscreen allow="fullscreen; clipboard-
 /* תמונות לדוגמה: שמים קובץ בתיקייה assets/lesson4 בשם שמופיע כאן, והוא מופיע בחלון */
 const IMG='assets/lesson5/';
 const RAFFLE=''; // הקישור לאתר ההגרלה שנבנה בג׳ימיני
+const SPECDOC='https://docs.google.com/document/d/1TPgbyULt5hVz1oMWj-e37ju84m-S0_H0mtXhwI58CFA/edit'; // קובץ אפיון המשחקים המשותף
 const MEETFORM='https://docs.google.com/forms/d/e/1FAIpQLSfrDKJEtgBRMCinMvlGExTatfA5Og2tELjv4zOmii3DpbOSaw/viewform'; // טופס הכירות בכיתה
 const DECK5='deck-5.html'; // המצגת העיונית: ממורה למפתח
 const gal=(items,cls='')=>`<div class="gal ${cls}" style="--n:${items.length}">${items.map(([f,c],i)=>`<figure class="fig">${i?'<span class="arr">&larr;</span>':''}<figcaption class="cap">${c}</figcaption><div class="ph"><img src="${IMG+f}.jpg" alt="" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><em>מקום לתמונה<br><small>${f}.jpg</small></em></div></figure>`).join('')}</div>`;
@@ -1054,8 +1055,9 @@ const WIN={
    ['מנהרת הזמן','https://shirazel.github.io/Time-Tunnel/','#2B78C5']].map(([n,u,c])=>`<a href="${u}" target="_blank" rel="noopener" style="display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;text-align:center;background:#fff;border:2px solid var(--line);border-top:8px solid ${c};border-radius:18px;padding:34px 18px;text-decoration:none;color:var(--ink)"><b style="font-size:30px">${n}</b><span style="font-size:20px;font-weight:700;color:var(--deep)">לפתיחה &larr;</span></a>`).join('')}</div>`}),
  spec:()=>({t:'אפיון',h:`
   ${steps('מבקשים מהצ׳אט לשאול','עונים על השאלות','מקבלים פרומפט מסודר')}
-  ${pbox('אני מורה לעברית מדוברת ורוצה לבנות משחק לכיתה שלי.<br>שאל אותי עד 8 שאלות קצרות, אחת בכל פעם, כדי לאפיין את המשחק:<br>מי התלמידים (גיל ורמת עברית), מה לומדים ובאילו מילים (או שתציע לי),<br>איך משחקים, מה קורה כשמצליחים או טועים,<br>מי מפעיל את המשחק ועל איזה מסך (אני מול הכיתה, או כל תלמיד במכשיר שלו),<br>האם צריך קול (הקראה, או הקלטה של התלמידים), ניקוד, או הוראות גם בערבית,<br>והאם הבינה צריכה לעבוד בזמן המשחק (למשל ליצור שאלות חדשות או לבדוק תשובה).<br>לפי התשובות, המלץ לי איך לשתף: קישור שיתוף מג׳ימיני, או קובץ HTML להטמעה בגוגל סייט (רק למשחק בלי קול ובלי בינה בזמן המשחק). הסבר במשפט למה.<br>בסוף כתוב פרומפט מסודר לבניית המשחק, וכלול בו: פונט ברור, עברית תקינה ללא שגיאות.','',1)}
-  ${tryIt('מאפיינים משחק אחד לכיתה שלכם.',GEMINI)}`}),
+  ${pbox('אני מורה לעברית מדוברת ורוצה לבנות משחק לכיתה שלי.<br>שאל אותי עד 8 שאלות קצרות, אחת בכל פעם, כדי לאפיין את המשחק:<br>מי התלמידים (גיל ורמת עברית), מה לומדים ובאילו מילים (או שתציע לי),<br>איך משחקים, מה קורה כשמצליחים או טועים,<br>מי מפעיל את המשחק ועל איזה מסך (אני מול הכיתה, או כל תלמיד במכשיר שלו),<br>האם צריך קול (הקראה, או הקלטה של התלמידים), ניקוד, או הוראות גם בערבית,<br>והאם הבינה צריכה לעבוד בזמן המשחק (למשל ליצור שאלות חדשות או לבדוק תשובה).<br>לפי התשובות, המלץ לי איך לשתף: קישור שיתוף מג׳ימיני, או קובץ HTML להטמעה בגוגל סייט (רק למשחק בלי קול ובלי בינה בזמן המשחק). הסבר במשפט למה.<br>בסוף הצע שם קצר למשחק, כתוב סיכום אפיון של 2-3 שורות, ואחריו פרומפט מסודר לבניית המשחק. כלול בפרומפט: פונט ברור, עברית תקינה ללא שגיאות.','',1)}
+  ${tryIt('מאפיינים משחק אחד לכיתה שלכם.',GEMINI)}
+  <div class="try"><span class="lbl">משתפים</span><span class="txt">מעתיקים לקובץ המשותף: השם שלכם, שם המשחק וסיכום האפיון.</span><a href="${SPECDOC}" target="_blank" rel="noopener">לקובץ המשותף</a></div>`}),
  claude:()=>({t:'בונים בקלוד מתוך תמונה',h:`
   ${steps('מצלמים דף עבודה, עמוד מהספר או ציור','מצרפים את התמונה לקלוד','מבקשים משחק','משתפים בקישור')}
   ${pbox('צירפתי תמונה של דף עבודה. בנה ממנו משחק אינטראקטיבי לכיתה שלי, עם המילים שבדף. פונט ברור, עברית תקינה ללא שגיאות.','',1)}
