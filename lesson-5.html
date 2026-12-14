@@ -160,6 +160,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#EEF4F6;font-family:'H
 .answ{margin-top:16px}.answ h4{margin:0 0 8px;font-size:22px}
 .answ .cards{display:flex;flex-wrap:wrap;gap:10px}
 .answ .cards div{border:2px solid var(--yellow);border-radius:12px;padding:8px 16px;font-size:20px;color:#000;background:#fff}
+
+/* כפתור העתקה: תכלת, מעל הפרומפט בצד שמאל */
+.pbox{position:relative}
+.pbox .pcopy{position:absolute;top:18px;left:22px;background:#9FDCF5;color:var(--deep)}
+
+.trybtn{display:inline-flex;margin:14px 0 0 12px}
+.trybtn a{font:700 22px Heebo,sans-serif;color:#fff;background:var(--blue);border-radius:999px;padding:10px 26px;text-decoration:none}
 </style>
 <style>
 /* בלי שטח לבן ריק: התיבה בגודל התוכן, והרובריקות ממלאות */
@@ -870,8 +877,8 @@ a.rdlbtn:hover{transform:translateY(-2px)}
     </div>
     <div class="panel blue">
       <div class="phead">חלק 2 · מפתחים</div>
-      <div role="button" tabindex="0" data-move class="act" data-open="pause"><span class="art"><svg class="a" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#FFE3D6"/><path d="M14 28h30v10a12 12 0 0 1-12 12h-6a12 12 0 0 1-12-12z" fill="#FA7548"/><path d="M44 31h3a6 6 0 0 1 0 12h-4" fill="none" stroke="#FA7548" stroke-width="4"/><path d="M22 10c-3 4 3 6 0 10M30 10c-3 4 3 6 0 10M38 10c-3 4 3 6 0 10" stroke="#B5BEC3" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="12" y="50" width="34" height="4" rx="2" fill="#E25C30"/></svg></span><span data-edit>הפסקה<small>רבע שעה</small></span></div>
       <div role="button" tabindex="0" data-move class="act y" data-open="apps"><span class="art"><svg class="a" viewBox="0 0 64 64"><rect x="18" y="4" width="28" height="56" rx="6" fill="#2F3437"/><rect x="21" y="10" width="22" height="42" rx="2" fill="#9FDCF5"/><rect x="24" y="14" width="7" height="7" rx="2" fill="#E2448F"/><rect x="33" y="14" width="7" height="7" rx="2" fill="#FFC83D"/><rect x="24" y="24" width="7" height="7" rx="2" fill="#3DBE7A"/><rect x="33" y="24" width="7" height="7" rx="2" fill="#7A5BD6"/><path d="M50 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FA7548"/><path d="M10 36l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#FFC83D"/></svg></span><span data-edit>בואו נקפוץ למים<small>3 אפליקציות ראשונות</small></span></div>
+      <div role="button" tabindex="0" data-move class="act" data-open="pause"><span class="art"><svg class="a" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#FFE3D6"/><path d="M14 28h30v10a12 12 0 0 1-12 12h-6a12 12 0 0 1-12-12z" fill="#FA7548"/><path d="M44 31h3a6 6 0 0 1 0 12h-4" fill="none" stroke="#FA7548" stroke-width="4"/><path d="M22 10c-3 4 3 6 0 10M30 10c-3 4 3 6 0 10M38 10c-3 4 3 6 0 10" stroke="#B5BEC3" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="12" y="50" width="34" height="4" rx="2" fill="#E25C30"/></svg></span><span data-edit>הפסקה<small>רבע שעה</small></span></div>
       <div role="button" tabindex="0" data-move class="act y" data-open="share"><span class="art"><svg class="a" viewBox="0 0 64 64"><circle cx="46" cy="14" r="9" fill="#2B78C5"/><circle cx="16" cy="32" r="9" fill="#E2448F"/><circle cx="46" cy="50" r="9" fill="#3DBE7A"/><path d="M24 28l14-9M24 36l14 9" stroke="#2F3437" stroke-width="3.5" stroke-linecap="round"/></svg></span><span data-edit>שיתוף ופרסום<small>קישור או אתר</small></span></div>
       <div role="button" tabindex="0" data-move class="act y" data-open="claude"><span class="art"><svg class="a" viewBox="0 0 64 64"><rect x="6" y="16" width="44" height="34" rx="6" fill="#2B78C5"/><rect x="18" y="10" width="16" height="8" rx="3" fill="#2B78C5"/><circle cx="28" cy="33" r="10" fill="#fff"/><circle cx="28" cy="33" r="5" fill="#9FDCF5"/><path d="M52 6l2.5 6 6 2.5-6 2.5L52 23l-2.5-6-6-2.5 6-2.5z" fill="#FA7548"/></svg></span><span data-edit>בונים בקלוד<small>משחק מתוך תמונה</small></span></div>
       <div role="button" tabindex="0" data-move class="act" data-open="learned"><span class="art"><svg class="a" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#3DBE7A"/><path d="M20 33l8 8 16-17" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-edit>מה למדנו<small>סיכום המפגש</small></span></div>
@@ -907,7 +914,7 @@ function dictSay(btn){const ss=window.speechSynthesis;if(!ss)return;if(!ss.getVo
   u.onend=u.onerror=()=>btn.classList.remove('on');btn.classList.add('on');ss.speak(u)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.dictbar');if(b){e.preventDefault();e.stopPropagation();dictSay(b)}},true);
 try{speechSynthesis.getVoices()}catch(e){}
-const tryIt=(text,link,lt)=>`<div class="try"><span class="lbl">התנסות</span><span class="txt">${text}</span>${link?`<a href="${link}" target="_blank" rel="noopener">${lt||'לפתיחת Gemini'}</a>`:''}</div>`;
+const tryIt=(text,link,lt)=>link?`<div class="trybtn"><a href="${link}" target="_blank" rel="noopener">${lt||'לפתיחת Gemini'}</a></div>`:'';
 const talk=text=>`<div class="talk"><span class="lbl">בכיתה</span><span class="txt">${text}</span></div>`;
 const idea=()=>`<div class="try idea"><span class="lbl">הקיר המשותף</span><span class="txt">איך אשלב את זה בכיתה? כתבו רעיון אחד.</span><button class="ib" data-open="ideas">לקיר הרעיונות</button></div>`;
 const frame=u=>`<iframe src="${u}" allowfullscreen allow="fullscreen; clipboard-write"></iframe>`;
@@ -1057,13 +1064,14 @@ const WIN={
   ${steps('מבקשים מהצ׳אט לשאול','עונים על השאלות','מקבלים פרומפט מסודר')}
   ${pbox('אני מורה לעברית מדוברת ורוצה לבנות משחק לכיתה שלי.<br>שאל אותי עד 8 שאלות קצרות, אחת בכל פעם, כדי לאפיין את המשחק:<br>מי התלמידים (גיל ורמת עברית), מה לומדים ובאילו מילים (או שתציע לי),<br>איך משחקים, מה קורה כשמצליחים או טועים,<br>מי מפעיל את המשחק ועל איזה מסך (אני מול הכיתה, או כל תלמיד במכשיר שלו),<br>האם צריך קול (הקראה, או הקלטה של התלמידים), ניקוד, או הוראות גם בערבית,<br>והאם הבינה צריכה לעבוד בזמן המשחק (למשל ליצור שאלות חדשות או לבדוק תשובה).<br>לפי התשובות, המלץ לי איך לשתף: קישור שיתוף מג׳ימיני, או קובץ HTML להטמעה בגוגל סייט (רק למשחק בלי קול ובלי בינה בזמן המשחק). הסבר במשפט למה.<br>בסוף הצע שם קצר למשחק, כתוב סיכום אפיון של 2-3 שורות, ואחריו פרומפט מסודר לבניית המשחק. כלול בפרומפט: פונט ברור, עברית תקינה ללא שגיאות.','',1)}
   ${tryIt('מאפיינים משחק אחד לכיתה שלכם.',GEMINI)}
-  <div class="try"><span class="lbl">משתפים</span><span class="txt">מעתיקים לקובץ המשותף: השם שלכם, שם המשחק וסיכום האפיון.</span><a href="${SPECDOC}" target="_blank" rel="noopener">לקובץ המשותף</a></div>`}),
+  <div class="trybtn"><a href="${SPECDOC}" target="_blank" rel="noopener">לקובץ המשותף</a></div>`}),
  claude:()=>({t:'בונים בקלוד מתוך תמונה',h:`
   ${steps('מצלמים דף עבודה, עמוד מהספר או ציור','מצרפים את התמונה לקלוד','מבקשים משחק','משתפים בקישור')}
   ${pbox('צירפתי תמונה של דף עבודה. בנה ממנו משחק אינטראקטיבי לכיתה שלי, עם המילים שבדף. פונט ברור, עברית תקינה ללא שגיאות.','',1)}
   ${tryIt('בונים משחק מתמונה אחת.','https://claude.ai','לפתיחת Claude')}`}),
  apps:()=>({t:'בואו נקפוץ למים',h:`
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">${[
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">${[
+   ['הקלטה קולית','בנה לי אפליקציה לתרגול עברית מדוברת: מופיעה מילה או משפט, התלמיד מקליט את עצמו אומר אותם, שומע את ההקלטה ומשווה להקראה נכונה.'],
    ['כרטיסיות לימוד','בנה לי אפליקציה של כרטיסיות לימוד לתרגול עברית מדוברת. בכל כרטיס שאלה, ובלחיצה הכרטיס מתהפך ומראה תשובה.'],
    ['מחולל הגרלת שמות','בנה לי מחולל הגרלת שמות לכיתה. מדביקים רשימת תלמידים, ובכל לחיצה נבחר שם אקראי.'],
    ['משחק התאמת מילים','בנה לי משחק לכיתות הנמוכות: מתאימים מילה לתמונה, עם משוב שמח כשמצליחים.']].map(([h,p])=>`<div style="display:flex;flex-direction:column;gap:10px"><b style="font-size:28px;color:var(--deep);text-align:center">${h}</b>${pbox(p,'פרומפט',1)}</div>`).join('')}</div>
