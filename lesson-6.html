@@ -96,9 +96,11 @@ button{font-family:inherit}
 .shots2 figcaption{font-size:24px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:12px}
 .shots2 figcaption i{font-style:normal;flex:0 0 44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;font:800 24px Heebo,sans-serif;display:grid;place-items:center}
 .shots2 .shot{min-height:0}
-.pbox pre.askp{font-size:16.5px;line-height:1.5}
+.pbox pre.askp{font-size:15px;line-height:1.45}
 .bigsteps{flex:0 0 470px;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;justify-content:space-around;gap:10px}
 .bigsteps li{display:flex;align-items:center;gap:18px;background:#fff;border:3px solid var(--line);border-radius:20px;padding:12px 18px}
+.bigsteps{gap:8px!important;justify-content:flex-start!important}.bigsteps li{padding:8px 14px!important;gap:14px!important}.bigsteps i{flex-basis:46px!important;height:46px!important;font-size:26px!important}.bigsteps div{font-size:23px!important}.bigsteps span{font-size:17px!important}
+.bigsteps li.tip{background:#FFF8DC;border-color:var(--yellow)}.bigsteps li.tip i{background:#fff;font-size:30px}
 .bigsteps i{font-style:normal;flex:0 0 58px;height:58px;border-radius:50%;background:var(--teal);color:#fff;font:800 32px Heebo,sans-serif;display:grid;place-items:center}
 .bigsteps div{font-size:28px;font-weight:800;color:var(--deep);line-height:1.25}
 .bigsteps span{display:block;font-size:21px;font-weight:500;color:var(--ink)}
@@ -217,14 +219,14 @@ const ASK={bot:`אני מורה לעברית מדוברת לתלמידים דו�
 אם צירפתי תוכן (דף מהספר, רשימת מילים, קובץ מהשיעור), השתמש בו.
 קודם שאל מי התלמידים (גיל ורמת עברית) ומה לומדים עכשיו.
 אחר כך עזור לי לחשוב על הרעיון שלי: מי הבוט, מה התפקיד שלו ומה הוא עושה עם התלמיד.
-אתה עוזר למידה. אל תציע לי רעיונות מוכנים: שאל שאלות שיעזרו לי לחשוב על רעיון משלי. אם אני נתקע, כוון אותי בשאלה מנחה.
+אתה עוזר למידה. אל תציע לי רעיונות מוכנים: שאל שאלות שיעזרו לי לחשוב על רעיון משלי. אם אני נתקע, כוון אותי בשאלה מנחה. אם אני מבקש רעיונות, הצע כמה רעיונות קצרים רק כהשראה, ותן לי לבחור או לבנות רעיון משלי.
 אחר כך שאל: אילו מילים או משפטים התלמיד יתרגל לומר בקול, איך הבוט מגיב כשהתלמיד טועה או לא מבין, האם צריך ניקוד או עזרה בערבית, ואיך השיחה נגמרת.
 בסוף הצע שם קצר לבוט, וכתוב "סיכום אפיון" של 3-4 שורות.`,
  game:`אני מורה לעברית מדוברת לתלמידים דוברי ערבית, ורוצה לבנות משחק לכיתה שלי.
 שאל אותי עד 8 שאלות קצרות, אחת בכל פעם, כדי לאפיין את המשחק.
 אם צירפתי תוכן (דף מהספר, רשימת מילים, קובץ מהשיעור), השתמש בו.
 קודם שאל מי התלמידים (גיל ורמת עברית) ומה לומדים עכשיו.
-אחר כך עזור לי לחשוב על הרעיון שלי למשחק. אתה עוזר למידה. אל תציע לי רעיונות מוכנים: שאל שאלות שיעזרו לי לחשוב על רעיון משלי. אם אני נתקע, כוון אותי בשאלה מנחה.
+אחר כך עזור לי לחשוב על הרעיון שלי למשחק. אתה עוזר למידה. אל תציע לי רעיונות מוכנים: שאל שאלות שיעזרו לי לחשוב על רעיון משלי. אם אני נתקע, כוון אותי בשאלה מנחה. אם אני מבקש רעיונות, הצע כמה רעיונות קצרים רק כהשראה, ותן לי לבחור או לבנות רעיון משלי.
 אחר כך שאל: באילו מילים או משפטים, איך משחקים, מה קורה כשמצליחים או טועים, והאם צריך ניקוד או הוראות גם בערבית.
 המשחק יהיה באתר גוגל סייט, בלי קול ובלי בינה מלאכותית בזמן המשחק. התלמידים אומרים את התשובות בקול בכיתה.
 בסוף הצע שם קצר למשחק, וכתוב "סיכום אפיון" של 3-4 שורות.`};
@@ -297,7 +299,7 @@ function stepHTML(){const L=STEPS[S.track],st=L[S.i],n=L.length;
  if(st.fix)side+=`<div class="fix"><b>משהו לא טוב? כותבים ל-Gemini:</b><p>${esc(st.fix)}</p><button class="copy" type="button" data-copy="${esc(st.fix)}">העתקה</button></div>`;
  if(st.open)side+=`<a class="btn open" href="${st.open[0]}" target="_blank" rel="noopener">${st.open[1]}</a><div class="note">נפתח חלון חדש. <b>העמוד הזה נשאר פתוח.</b> חוזרים אליו אחרי כל שלב.</div>`;
  let main='';
- if(st.ask)main=`<ol class="bigsteps"><li><i>1</i><div>פותחים את <b>Gemini</b><span>במצב שיחה רגיל, <b>בלי Canvas</b></span></div></li><li><i>2</i><div>לוחצים <b>העתקה</b><span>מעתיקים את פרומפט האפיון ←</span></div></li><li><i>3</i><div>מדביקים ב-Gemini ושולחים<span>מדביקים עם <b>Ctrl+V</b>. אפשר <b>לצרף תוכן</b> (לוחצים <b>+</b>): דף מהספר, רשימת מילים. לוחצים על החץ</span></div></li><li><i>4</i><div>עונים על השאלות<span>Gemini שואל שאלה אחת בכל פעם</span></div></li></ol><div class="pbox"><div class="ph"><b>פרומפט האפיון</b><span class="sp"></span><button class="copy" type="button" data-copy="${esc(ASK[st.ask])}">העתקה</button></div><pre class="askp">${esc(ASK[st.ask])}</pre></div>`;
+ if(st.ask)main=`<ol class="bigsteps"><li><i>1</i><div>פותחים את <b>Gemini</b><span>במצב שיחה רגיל, <b>בלי Canvas</b></span></div></li><li><i>2</i><div>לוחצים <b>העתקה</b><span>מעתיקים את פרומפט האפיון ←</span></div></li><li><i>3</i><div>מדביקים ב-Gemini ושולחים<span>מדביקים עם <b>Ctrl+V</b>. אפשר <b>לצרף תוכן</b> (לוחצים <b>+</b>): דף מהספר, רשימת מילים. לוחצים על החץ</span></div></li><li><i>4</i><div>עונים על השאלות<span>Gemini שואל שאלה אחת בכל פעם</span></div></li><li class="tip"><i>💡</i><div>אין לכם רעיון?<span>כותבים ל-Gemini: <b>"תציע לי רעיונות ל${st.ask==='bot'?'בוטים':'משחקים'}"</b>. רק כהשראה, הרעיון שלכם.</span></div></li></ol><div class="pbox"><div class="ph"><b>פרומפט האפיון</b><span class="sp"></span><button class="copy" type="button" data-copy="${esc(ASK[st.ask])}">העתקה</button></div><pre class="askp">${esc(ASK[st.ask])}</pre></div>`;
  else if(st.paste)main=`<div class="pbox"><div class="ph"><b>האפיון שלי</b></div><textarea id="pasteSpec" class="paste" placeholder="מדביקים כאן את סיכום האפיון (Ctrl+V)">${esc(specText(S.track))}</textarea><div class="msg" id="pasteMsg"></div></div>`;
  else if(st.build){const t=(st.build==='bot'?botPrompt:gamePrompt)(specText(S.track));main=`<div class="pbox"><div class="ph"><b>${st.build==='bot'?'ההוראות לבוט':'הבקשה למשחק'}</b><span class="sp"></span><button class="copy" type="button" data-copy="${esc(t)}">העתקה</button></div><pre>${esc(t)}</pre></div>`}
  else if(st.imgs)main=`<div class="shots2">${st.imgs.map(([im,c],k)=>`<figure><figcaption><i>${k+1}</i>${c}</figcaption><div class="shot"><img src="${IMG+im}" alt="" data-act="zoom"></div></figure>`).join('')}</div>`;
