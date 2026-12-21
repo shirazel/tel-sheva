@@ -306,6 +306,7 @@ function stepHTML(){const L=STEPS[S.track],st=L[S.i],n=L.length;
   <div class="nav"><button class="btn back" type="button" data-act="prev">&rarr; הקודם</button><span class="sp"></span>
    <button class="btn go" type="button" data-act="${st.last?'toSubmit':'next'}">${st.last?'להגשה':'הבא'} &larr;</button></div>`}
 
+const REFQ=['מה בניתי, ולאיזו כיתה?','איך אשתמש בזה בשיעור?','מה היה קל? מה היה קשה?','איך היה לי ללמוד לבד, בלי זום?'];
 function submitHTML(){const me=JSON.parse(lsGet('l6me','{}'));return `<h2>מגישים את המטלה</h2><p class="say">כותבים שם, מדביקים את הקישור, וכותבים כמה מילים.</p>
  <div class="sub"><div class="col form">
    <label>שם מלא<input id="sName" value="${esc(me.name||'')}" placeholder="השם שלך"></label>
