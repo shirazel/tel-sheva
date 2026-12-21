@@ -7,7 +7,7 @@
 (function(){try{if(Date.now()<Date.parse('2026-12-21T15:00:00+02:00')&&!/[?&](preview|review)(=|&|$)/.test(location.search)&&!localStorage.getItem('padEditorKey'))location.replace('index.html')}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>שיעור 6 · בוט עוזר ללימוד שפה</title>
-<link rel="icon" type="image/svg+xml" href="assets/lesson6/trophy.svg">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--blue:#0181C9;--deep:#0B4F7C;--teal:#2BA3C6;--lime:#A9DC5C;--yellow:#FFC83D;--ink:#2F3437;--body:#4A4A4A;--muted:#7A8489;--soft:#EEF8F6;--line:#E3ECEF;--red:#E8345A;--frame:#C5CED4}
@@ -155,6 +155,7 @@ button{font-family:inherit}
 /* הגדלת תמונה */
 #zoom{position:absolute;inset:0;background:rgba(15,25,35,.78);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out}
 #zoom.on{display:flex}
+.done .trophy{width:190px;height:190px;display:block;margin:0 auto 6px;animation:blink 1.6s ease-in-out infinite}
 #ideas{position:absolute;inset:0;background:rgba(15,25,35,.6);display:none;align-items:center;justify-content:center;z-index:50}#ideas.on{display:flex}
 #ideas .ibox{position:relative;width:980px;background:#fff;border:4px solid var(--yellow);border-radius:26px;padding:28px 36px}
 #ideas h3{margin:0;font-size:36px;color:var(--deep)}#ideas p{margin:4px 0 16px;font-size:22px;color:var(--ink)}
@@ -336,7 +337,7 @@ function submitHTML(){const me=JSON.parse(lsGet('l6me','{}'));return `<h2>מגי
    ${REFQ.map((q,k)=>`<div class="rq"><b>${k+1}. ${q}</b><textarea data-rq="${k}" placeholder="כותבים כאן"></textarea></div>`).join('')}</div>
  </div>`}
 
-function doneHTML(){return `<div class="done"><div class="big">🎉</div><h2>הגשתם! כל הכבוד</h2><p class="say">שירה תעבור על ההגשה ותכתוב משוב.<br>נתראה במפגש הבא.</p>
+function doneHTML(){return `<div class="done"><img class="trophy" src="assets/lesson6/trophy.svg" alt="גביע"><h2>הגשתם! כל הכבוד</h2><p class="say">שירה תעבור על ההגשה ותכתוב משוב.<br>נתראה במפגש הבא.</p>
  <div class="nav"><button class="btn back" type="button" data-act="again">להגשה נוספת</button><a class="btn go" href="index.html">לעמוד הבית</a></div></div>`}
 
 /* ===== תצוגת בדיקה למנחה (?review) ===== */
