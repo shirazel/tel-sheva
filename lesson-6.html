@@ -3,8 +3,8 @@
 <head>
 
 <meta charset="utf-8">
-<script>/* העמוד נפתח ב-21.12 בשעה 08:00. לפני זה רק העורכת, או קישור עם ?preview */
-(function(){try{if(Date.now()<Date.parse('2026-12-21T08:00:00+02:00')&&!/[?&](preview|review)(=|&|$)/.test(location.search)&&!localStorage.getItem('padEditorKey'))location.replace('index.html')}catch(e){}})();</script>
+<script>/* העמוד נפתח ב-21.12 בשעה 15:00. לפני זה רק העורכת, או קישור עם ?preview */
+(function(){try{if(Date.now()<Date.parse('2026-12-21T15:00:00+02:00')&&!/[?&](preview|review)(=|&|$)/.test(location.search)&&!localStorage.getItem('padEditorKey'))location.replace('index.html')}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>שיעור 6 · בוט עוזר ללימוד שפה</title>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -61,6 +61,12 @@ button{font-family:inherit}
 .voice svg{width:26px;height:26px}
 /* בחירת מסלול */
 .tracks{display:grid;grid-template-columns:1fr 1fr;gap:28px;flex:1;min-height:0;margin-top:8px}
+.wb.choose{left:40px}
+.wb.choose h2{text-align:center;font-size:46px}
+.wb.choose .tracks{grid-template-columns:1fr 300px 1fr;gap:24px}
+.mid{display:flex;align-items:flex-end;justify-content:center;min-height:0}
+.mid img{max-height:100%;max-width:100%}
+.trk .row .btn.go{font-size:28px}
 .trk{border-radius:24px;padding:26px 30px;display:flex;flex-direction:column;gap:12px;border:4px solid var(--teal);background:#F1FAFD}
 .trk.g{border-color:var(--lime);background:#F6FCEC}
 .trk .ic{width:84px;height:84px}
@@ -228,7 +234,7 @@ function go(screen,extra){Object.assign(S,{screen},extra||{});save();draw()}
 function draw(){const el=$('screen');const a=$('hello');if(a&&!a.paused)a.pause();
  if(/[?&]review(=|&|$)/.test(location.search)&&isEditor()){el.innerHTML=reviewHTML();reviewLoad();return}
  if(S.screen==='hello')el.innerHTML=helloHTML();
- else if(S.screen==='choose')el.innerHTML=FIG+`<div class="wb">${chooseHTML()}</div>`;
+ else if(S.screen==='choose')el.innerHTML=`<div class="wb choose">${chooseHTML()}</div>`;
  else if(S.screen==='step'&&STEPS[S.track])el.innerHTML=FIG+`<div class="wb">${stepHTML()}</div>`;
  else if(S.screen==='submit')el.innerHTML=FIG+`<div class="wb">${submitHTML()}</div>`;
  else if(S.screen==='done')el.innerHTML=FIG+`<div class="wb">${doneHTML()}</div>`;
@@ -241,14 +247,15 @@ function helloHTML(){return `<div class="hello"><img src="${IMG}hello-brand.jpg"
   <div class="row"><button class="voice" type="button" data-act="voice">${SPK}<span>שירה מסבירה</span></button><button class="btn go" type="button" data-act="toChoose">לעמוד הבא &larr;</button></div>
  </div></div>`}
 
-function chooseHTML(){return `<h2>בוחרים מסלול אחד</h2><p class="say">שני המסלולים טובים. בוחרים מה שמתאים לתלמידים שלכן.</p>
+function chooseHTML(){return `<h2>יש לכם שתי אפשרויות לבחירה</h2>
  <div class="tracks">
   <div class="trk">${ICBOT}<h3>מסלול 1: בוט לשיחה</h3><p>התלמיד כותב או מדבר עם בוט בעברית. הבוט שואל, מקשיב ועוזר.</p>
    <div class="fit"><span>מתאים לשיעור פרטני ולתיכון</span><span>התלמיד צריך חשבון גוגל</span></div><span class="sp"></span>
-   <div class="row"><button class="btn go" type="button" data-act="pick" data-t="bot">בוחרת בבוט &larr;</button><a class="btn ex" href="${EXBOT}" target="_blank" rel="noopener">בוט לדוגמה</a></div></div>
+   <div class="row"><button class="btn go" type="button" data-act="pick" data-t="bot">אני בוחר בבוט &larr;</button><a class="btn ex" href="${EXBOT}" target="_blank" rel="noopener">בוט לדוגמה</a></div></div>
+  <div class="mid"><img src="${IMG}point-brand.jpg" alt=""></div>
   <div class="trk g">${ICGAME}<h3>מסלול 2: משחק לכיתה</h3><p>משחק באתר. התלמידים משחקים ואומרים את התשובות בקול.</p>
    <div class="fit"><span>מתאים לכל גיל, לכל הכיתה</span><span>לא צריך חשבון. רק קישור</span></div><span class="sp"></span>
-   <div class="row"><button class="btn go" type="button" data-act="pick" data-t="game" style="background:#6FB12A">בוחרת במשחק &larr;</button></div></div>
+   <div class="row"><button class="btn go" type="button" data-act="pick" data-t="game" style="background:#6FB12A">אני בוחר במשחק &larr;</button></div></div>
  </div>
  <div class="nav"><button class="btn back" type="button" data-act="toHello">&rarr; חזרה</button></div>`}
 
