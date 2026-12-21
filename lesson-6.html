@@ -155,6 +155,13 @@ button{font-family:inherit}
 /* הגדלת תמונה */
 #zoom{position:absolute;inset:0;background:rgba(15,25,35,.78);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out}
 #zoom.on{display:flex}
+#ideas{position:absolute;inset:0;background:rgba(15,25,35,.6);display:none;align-items:center;justify-content:center;z-index:50}#ideas.on{display:flex}
+#ideas .ibox{position:relative;width:980px;background:#fff;border:4px solid var(--yellow);border-radius:26px;padding:28px 36px}
+#ideas h3{margin:0;font-size:36px;color:var(--deep)}#ideas p{margin:4px 0 16px;font-size:22px;color:var(--ink)}
+#ideas ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#ideas li{background:#FFF8DC;border-radius:16px;padding:12px 16px;font-size:21px;line-height:1.35;color:var(--ink)}#ideas li b{display:block;font-size:23px;color:var(--deep)}
+#ideas .x{position:absolute;top:14px;left:16px;width:46px;height:46px;border-radius:50%;border:0;background:var(--line);font-size:22px;cursor:pointer}
+.bigsteps li.tip{cursor:pointer}
 #zoom img{max-width:94%;max-height:90%;border-radius:12px;background:#fff}
 .sig{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:15px;color:var(--muted)}
 .sig a{color:var(--muted)}
@@ -170,6 +177,7 @@ button{font-family:inherit}
   </div>
   <div id="screen"></div>
   <div id="zoom"><img alt=""></div>
+  <div id="ideas"><div class="ibox"><button class="x" type="button" data-act="ideasClose">✕</button><h3>💡 רעיונות להשראה</h3><p>רק כדי להתחיל לחשוב. בוחרים, משנים, או ממציאים רעיון משלכם.</p><ul id="ideasList"></ul></div></div>
   <div class="sig">© שירה רוט זליקוביץ · הוראה יצירתית עם AI · <a href="https://wa.me/972523930628" target="_blank" rel="noopener">ווטסאפ</a> · <a href="https://www.lomdot.org/" target="_blank" rel="noopener">להזמנת סדנאות בינה מלאכותית</a></div>
 </div></div>
 <audio id="hello" src="assets/lesson6/hello-all.mp3" preload="auto"></audio>
@@ -215,6 +223,8 @@ ${spec||'___'}
 מסך פתיחה עם שם המשחק וכפתור "מתחילים". כשמצליחים: מילה מעודדת. כשטועים: מנסים שוב, בלי עונש.
 אותיות גדולות, צבעים שמחים, פונט ברור, עברית תקינה ללא שגיאות.
 קובץ HTML אחד, בלי בינה מלאכותית ובלי הקלטה בזמן המשחק.`}
+const IDEAS={game:[['מי אני?','רמזים מופיעים אחד אחרי השני. הכיתה מנחשת בקול.'],['נכון או לא נכון','משפט על המסך. אומרים "נכון" או "לא נכון", ומתקנים בקול.'],['מסדרים משפט','מילים מעורבבות. מסדרים ואומרים את המשפט.'],['גלגל שאלות','מסובבים גלגל ועונים בקול על השאלה.'],['מה קורה בתמונה?','תמונה על המסך. מתארים אותה במשפטים.'],['מסלול עם משימות','מתקדמים בלוח. בכל משבצת משימת דיבור קטנה.']],
+ bot:[['בשוק','הבוט מוכר. התלמיד קונה, שואל מחיר ומתמקח.'],['במרפאה','הבוט רופא. התלמיד מספר מה כואב לו.'],['ראיון עבודה','הבוט מראיין. התלמיד מספר על עצמו.'],['עיתונאי','הבוט מראיין את התלמיד על התחביב שלו.'],['במסעדה','הבוט מלצר. התלמיד מזמין אוכל.'],['איך מגיעים?','הבוט תייר שמחפש דרך. התלמיד מסביר לו.']]};
 function specText(kind){return lsGet('l6spec-'+kind,'')}
 const ASK={bot:`אני מורה לעברית מדוברת לתלמידים דוברי ערבית, ורוצה לבנות בוט שהתלמידים ידברו איתו בעברית, בקול.
 שאל אותי עד 8 שאלות קצרות, אחת בכל פעם, כדי לאפיין את הבוט.
@@ -300,7 +310,7 @@ function stepHTML(){const L=STEPS[S.track],st=L[S.i],n=L.length;
  if(st.fix)side+=`<div class="fix"><b>משהו לא טוב? כותבים ל-Gemini:</b><p>${esc(st.fix)}</p><button class="copy" type="button" data-copy="${esc(st.fix)}">העתקה</button></div>`;
  if(st.open)side+=`<a class="btn open" href="${st.open[0]}" target="_blank" rel="noopener">${st.open[1]}</a><div class="note">נפתח חלון חדש. <b>העמוד הזה נשאר פתוח.</b> חוזרים אליו אחרי כל שלב.</div>`;
  let main='';
- if(st.ask)main=`<ol class="bigsteps"><li><i>1</i><div>פותחים את <b>Gemini</b><span>במצב שיחה רגיל, <b>בלי Canvas</b></span></div></li><li><i>2</i><div>לוחצים <b>העתקה</b><span>מעתיקים את פרומפט האפיון ←</span></div></li><li><i>3</i><div>מדביקים ב-Gemini ושולחים<span>מדביקים עם <b>Ctrl+V</b>. אפשר <b>לצרף תוכן</b> (לוחצים <b>+</b>): דף מהספר, רשימת מילים. לוחצים על החץ</span></div></li><li><i>4</i><div>עונים על השאלות<span>Gemini שואל שאלה אחת בכל פעם</span></div></li><li class="tip"><i>💡</i><div>אין לכם רעיון?<span>כותבים ל-Gemini: <b>"תציע לי רעיונות ל${st.ask==='bot'?'בוטים':'משחקים'}"</b>. רק כהשראה, הרעיון שלכם.</span></div></li></ol><div class="pbox"><div class="ph"><b>פרומפט האפיון</b><span class="sp"></span><button class="copy" type="button" data-copy="${esc(ASK[st.ask])}">העתקה</button></div><pre class="askp">${esc(ASK[st.ask])}</pre></div>`;
+ if(st.ask)main=`<ol class="bigsteps"><li><i>1</i><div>פותחים את <b>Gemini</b><span>במצב שיחה רגיל, <b>בלי Canvas</b></span></div></li><li><i>2</i><div>לוחצים <b>העתקה</b><span>מעתיקים את פרומפט האפיון ←</span></div></li><li><i>3</i><div>מדביקים ב-Gemini ושולחים<span>מדביקים עם <b>Ctrl+V</b>. אפשר <b>לצרף תוכן</b> (לוחצים <b>+</b>): דף מהספר, רשימת מילים. לוחצים על החץ</span></div></li><li><i>4</i><div>עונים על השאלות<span>Gemini שואל שאלה אחת בכל פעם</span></div></li><li class="tip" data-act="ideas" role="button" tabindex="0"><i>💡</i><div>אין לכם רעיון?<span>לוחצים כאן, ומקבלים <b>כמה רעיונות להשראה</b>.</span></div></li></ol><div class="pbox"><div class="ph"><b>פרומפט האפיון</b><span class="sp"></span><button class="copy" type="button" data-copy="${esc(ASK[st.ask])}">העתקה</button></div><pre class="askp">${esc(ASK[st.ask])}</pre></div>`;
  else if(st.paste)main=`<div class="pbox"><div class="ph"><b>האפיון שלי</b></div><textarea id="pasteSpec" class="paste" placeholder="מדביקים כאן את סיכום האפיון (Ctrl+V)">${esc(specText(S.track))}</textarea><div class="msg" id="pasteMsg"></div></div>`;
  else if(st.build){const t=(st.build==='bot'?botPrompt:gamePrompt)(specText(S.track));main=`<div class="pbox"><div class="ph"><b>${st.build==='bot'?'ההוראות לבוט':'הבקשה למשחק'}</b><span class="sp"></span><button class="copy" type="button" data-copy="${esc(t)}">העתקה</button></div><pre>${esc(t)}</pre></div>`}
  else if(st.imgs)main=`<div class="shots2">${st.imgs.map(([im,c],k)=>`<figure><figcaption><i>${k+1}</i>${c}</figcaption><div class="shot"><img src="${IMG+im}" alt="" data-act="zoom"></div></figure>`).join('')}</div>`;
@@ -364,6 +374,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act],[data
  if(a==='again')return go('submit');
  if(a==='copyPrompt'){copyText($('prompt').textContent,b);return}
  if(a==='chk'){b.classList.toggle('on');return}
+ if(a==='ideas'){$('ideasList').innerHTML=IDEAS[S.track].map(([t,d])=>`<li><b>${t}</b>${d}</li>`).join('');$('ideas').classList.add('on');return}
+ if(a==='ideasClose'){$('ideas').classList.remove('on');return}
  if(a==='zoom'){const z=$('zoom');z.querySelector('img').src=b.src;z.classList.add('on');return}
  if(a==='send')return send(b);
  if(a==='fb'){const ta=b.parentNode.querySelector('textarea');const text=ta.value.trim();if(!text)return;b.disabled=true;b.textContent='שולח...';
