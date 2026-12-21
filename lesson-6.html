@@ -91,6 +91,7 @@ button{font-family:inherit}
 .form{display:flex;flex-direction:column;gap:12px}
 .form label{display:flex;flex-direction:column;gap:4px;font-size:22px;font-weight:700;color:var(--deep)}
 .form input,.form select,.form textarea{font:500 23px Heebo,sans-serif;border:3px solid var(--line);border-radius:14px;padding:8px 14px;color:var(--ink);background:#fff}
+.form.spec{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;align-content:start}.form.spec label:first-child{grid-column:1/-1}.form.spec label{font-size:19px;gap:2px}.form.spec input,.form.spec select,.form.spec textarea{font-size:19px;padding:5px 12px;border-width:2px}.form.spec textarea{resize:none;line-height:1.35}
 .form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--teal)}
 .pbox{flex:1;min-width:0;background:#FFFBEA;border:3px solid var(--yellow);border-radius:20px;padding:16px 20px;display:flex;flex-direction:column;gap:10px;height:100%}
 .pbox .ph{display:flex;align-items:center;gap:12px}
@@ -164,6 +165,7 @@ const COURSE='תל שבע';
 const API='https://script.google.com/macros/s/AKfycbwTV-gtSFuxsd9QKvwx-xoo2nvxSpTTuzQ_qur375H-b2R9WLRPx2kgahvmGoxr9njU/exec'; // משאבי השתלמויות
 const BOARD='submit-6'; // לוח ההגשות של המטלה
 const GEMINI='https://gemini.google.com/app';
+const SPECDOC='https://docs.google.com/document/d/1TPgbyULt5hVz1oMWj-e37ju84m-S0_H0mtXhwI58CFA/edit';
 const EXBOT='https://share.gemini.google/VyPvK0cWpAQ1'; // בוט לדוגמה (Canvas)
 const IMG='assets/lesson6/';
 /* סרטון הסבר לשלב (לא חובה): VIDS['bot-3']={id:'מזהה יוטיוב',start:120,end:200} */
@@ -179,8 +181,13 @@ function botPrompt(f){return `בנה ב-Canvas אפליקציית צ׳אט לל�
 מסך פשוט ונעים, אותיות גדולות. במרכז המסך: כפתור מיקרופון גדול ובולט לדיבור בקול. מתחתיו תיבת כתיבה קטנה, רק למי שצריך. כל תשובה של הבוט מוקראת בקול אוטומטית, ויש כפתור רמקול לשמוע שוב. כפתור "סיימתי".
 האפליקציה משתמשת בבינה מלאכותית ומתנהגת לפי ההוראות הבאות.
 
+האפיון שלי:
+הרעיון: ${f.idea||'___'}
 התלמידים: ${f.grade||'___'}. רמת העברית: ${f.level||'___'}.
-נושאים לשיחה: ${f.topics||'משפחה, אוכל, בית ספר, תחביבים'}.
+נושאים לשיחה: ${f.topics||'___'}.
+מה התלמיד יתרגל לומר בקול: ${f.say||'___'}
+איך יודעים שהצליח: ${f.success||'___'}
+בנה את הבוט לפי האפיון הזה.
 
 מי אתה: חבר לשיחה שעוזר לתלמידים דוברי ערבית לדבר עברית. המטרה היחידה: שהתלמיד ידבר כמה שיותר, בקול.
 
@@ -207,14 +214,23 @@ function botPrompt(f){return `בנה ב-Canvas אפליקציית צ׳אט לל�
 
 סיום: כשהתלמיד לוחץ "סיימתי", כתוב לו 3 צירופים טובים שהוא אמר בשיחה, ומשפט עידוד אחד.
 פונט ברור, עברית תקינה ללא שגיאות.`}
-function gamePrompt(f){return `בנה ב-Canvas ${f.type||'משחק זיכרון'} לכיתה שלי, ללימוד עברית מדוברת.
+function gamePrompt(f){return `בנה ב-Canvas משחק לכיתה שלי, ללימוד עברית מדוברת.
+
+האפיון שלי:
+הרעיון: ${f.idea||'___'}
+איך משחקים: ${f.how||'___'}
 התלמידים: ${f.grade||'___'}.
-הנושא: ${f.topic||'___'}.
-${f.words?'המילים: '+f.words+'.':'בחר 8 מילים פשוטות מהנושא, עם אימוג׳י או ציור לכל מילה.'}
+מילים ומשפטים שהתלמידים יגידו בקול: ${f.words||'___'}
+איך יודעים שהצליחו: ${f.success||'___'}
+
+בנה את המשחק לפי האפיון הזה.
 לפני כל לחיצה, התלמיד אומר את התשובה בקול. כתוב את זה במסך הפתיחה.
 מסך פתיחה עם שם המשחק וכפתור "מתחילים". כשמצליחים: מילה מעודדת. כשטועים: מנסים שוב, בלי עונש.
 אותיות גדולות, צבעים שמחים, פונט ברור, עברית תקינה ללא שגיאות.
 קובץ HTML אחד, בלי בינה מלאכותית ובלי הקלטה בזמן המשחק.`}
+const SPEC={bot:[['idea','הרעיון שלי לבוט'],['grade','כיתה'],['level','רמת העברית'],['topics','נושאים לשיחה'],['say','מה התלמיד יתרגל לומר בקול'],['success','איך יודעים שהצליח']],
+ game:[['idea','הרעיון שלי למשחק'],['how','איך משחקים'],['grade','כיתה ורמת עברית'],['words','מילים ומשפטים שיגידו בקול'],['success','איך יודעים שהצליחו']]};
+function specText(kind){const f=JSON.parse(lsGet('l6form-'+kind,'{}'));return SPEC[kind].filter(([k])=>f[k]).map(([k,l])=>l+': '+f[k]).join('\n')}
 
 /* ===== השלבים ===== */
 const START=[
@@ -222,15 +238,17 @@ const START=[
  {img:'canvas.jpg',t:'בוחרים Canvas',say:'לוחצים על <b>כלים נוספים</b>, ואז על <b>Canvas</b>.'}];
 const STEPS={
  bot:[...START,
-  {form:'bot',t:'ממלאים ומעתיקים',say:'ממלאים 3 שורות. ההוראות לבוט נכתבות לבד. לוחצים <b>העתקה</b>.'},
+  {form:'bot',t:'כותבים אפיון ומעתיקים',say:'כותבים את האפיון שלכם. ההוראות לבוט נכתבות לבד. לוחצים <b>העתקה</b>.'},
   {img:'send.jpg',t:'מדביקים ושולחים',say:'חוזרים ל-Gemini. מדביקים (<b>Ctrl+V</b>). רואים <b>Canvas</b>? לוחצים על <b>החץ</b>.'},
   {img:'bot.jpg',t:'הבוט מוכן! בודקים כמו תלמיד',say:'מחכים דקה. כותבים לבוט, כמו תלמיד:',checks:[['כותבים מילה אחת.','הבוט מבקש משפט שלם?'],['כותבים משפט עם טעות.','הבוט חוזר על המשפט נכון, בלי "טעית"?'],['כותבים מילה בערבית.','הבוט עוזר וחוזר לעברית?'],['לוחצים "סיימתי".','מקבלים 3 צירופים ועידוד?']],fix:'הבוט לא עושה: [מה חסר]. תקן בבקשה, ואל תשנה שום דבר אחר.'},
+{spec:1,t:'מדביקים את האפיון בקובץ המשותף',say:'לוחצים <b>העתקה</b>, ואז <b>לקובץ המשותף</b>. מוצאים את השורה עם השם שלכם ומדביקים (<b>Ctrl+V</b>).',open:[SPECDOC,'לקובץ המשותף']},
   {img:'bot-share.jpg',t:'משתפים',say:'בחלון של הבוט, למעלה, לוחצים על <b>סמל השיתוף</b>.'},
   {img:'bot-link.jpg',t:'מעתיקים את הקישור',say:'לוחצים על <b>העתקת הקישור</b>. זה הקישור לתלמידים. עכשיו מגישים.',last:1}],
  game:[...START,
-  {form:'game',t:'ממלאים ומעתיקים',say:'ממלאים את השורות. הבקשה למשחק נכתבת לבד. לוחצים <b>העתקה</b>.'},
+  {form:'game',t:'כותבים אפיון ומעתיקים',say:'כותבים את האפיון שלכם. הבקשה למשחק נכתבת לבד. לוחצים <b>העתקה</b>.'},
   {img:'send.jpg',t:'מדביקים ושולחים',say:'חוזרים ל-Gemini. מדביקים (<b>Ctrl+V</b>). רואים <b>Canvas</b>? לוחצים על <b>החץ</b>.'},
   {img:'game.jpg',t:'המשחק מוכן! משחקים ובודקים',say:'מחכים דקה. משחקים כמו תלמיד. הכול עובד?',fix:'המשחק לא עובד: [מה קרה]. תקן בבקשה, ואל תשנה שום דבר אחר.'},
+{spec:1,t:'מדביקים את האפיון בקובץ המשותף',say:'לוחצים <b>העתקה</b>, ואז <b>לקובץ המשותף</b>. מוצאים את השורה עם השם שלכם ומדביקים (<b>Ctrl+V</b>).',open:[SPECDOC,'לקובץ המשותף']},
   {img:'export.jpg',t:'שולחים לגוגל סייט',say:'למעלה בחלון של המשחק לוחצים <b>ייצוא</b>, ואז <b>Google Sites</b>.'},
   {img:'sites-open.jpg',t:'פותחים את האתר',say:'למעלה מופיעה הודעה. לוחצים <b>פתיחת האתר</b>. המשחק כבר בתוך האתר.'},
   {img:'sites-publish.jpg',t:'מפרסמים',say:'באתר, למעלה בצד שמאל, לוחצים על <b>פרסום</b>.'},
@@ -286,6 +304,7 @@ function stepHTML(){const L=STEPS[S.track],st=L[S.i],n=L.length;
  if(st.open)side+=`<a class="btn open" href="${st.open[0]}" target="_blank" rel="noopener">${st.open[1]}</a><div class="note">נפתח חלון חדש. <b>העמוד הזה נשאר פתוח.</b> חוזרים אליו אחרי כל שלב.</div>`;
  let main='';
  if(st.form)main=formHTML(st.form);
+ else if(st.spec){const t=specText(S.track);main=`<div class="pbox"><div class="ph"><b>האפיון שלי</b><span class="sp"></span><button class="copy" type="button" data-copy="${esc(t)}">העתקה</button></div><pre>${esc(t)||'האפיון ריק. חוזרים לשלב 3 וכותבים אפיון.'}</pre></div>`}
  else if(v)main=`<div class="shot"><iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:14px" src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0${v.start?'&start='+v.start:''}${v.end?'&end='+v.end:''}" allowfullscreen></iframe></div>`;
  else main=`<div class="shot"><img src="${IMG+st.img}" alt="" data-act="zoom"></div>`;
  return `<div class="tag"><b>${TRACK_NAME[S.track]}</b>שלב ${S.i+1} מתוך ${n}<span class="dots">${dots}</span></div>
@@ -295,15 +314,14 @@ function stepHTML(){const L=STEPS[S.track],st=L[S.i],n=L.length;
    <button class="btn go" type="button" data-act="${st.last?'toSubmit':'next'}">${st.last?'להגשה':'הבא'} &larr;</button></div>`}
 
 function formHTML(kind){const f=JSON.parse(lsGet('l6form-'+kind,'{}'));
- const fields=kind==='bot'?`
-   <label>כיתה<input data-f="grade" value="${esc(f.grade||'')}" placeholder="למשל: כיתה ו׳"></label>
-   <label>רמת העברית<select data-f="level">${['מתחילים: מבינים מעט','בינוני: עונים במשפטים קצרים','טוב: מדברים בקלות'].map(x=>`<option${f.level===x?' selected':''}>${x}</option>`).join('')}</select></label>
-   <label>נושאים לשיחה<input data-f="topics" value="${esc(f.topics||'')}" placeholder="למשל: משפחה, אוכל, חגים"></label>`:`
-   <label>כיתה<input data-f="grade" value="${esc(f.grade||'')}" placeholder="למשל: כיתה ב׳"></label>
-   <label>סוג המשחק<select data-f="type">${['משחק זיכרון','משחק התאמה: מילה ותמונה','חידון: מה בתמונה?','גלגל שאלות לשיחה'].map(x=>`<option${f.type===x?' selected':''}>${x}</option>`).join('')}</select></label>
-   <label>נושא<input data-f="topic" value="${esc(f.topic||'')}" placeholder="למשל: פירות, בגדים, בית ספר"></label>
-   <label>מילים (לא חובה)<input data-f="words" value="${esc(f.words||'')}" placeholder="למשל: תפוח, בננה, ענבים"></label>`;
- return `<div class="form" data-kind="${kind}" style="flex:0 0 380px">${fields}</div>
+ const inp=(k,l,ph)=>`<label>${l}<input data-f="${k}" value="${esc(f[k]||'')}" placeholder="${ph}"></label>`;
+ const idea=(l,ph)=>`<label>${l}<textarea data-f="idea" rows="2" placeholder="${ph}">${esc(f.idea||'')}</textarea></label>`;
+ const fields=kind==='bot'?idea('הרעיון שלי לבוט הוא:','במשפט אחד: על מה הבוט מדבר עם התלמיד?')+inp('grade','כיתה','למשל: כיתה ו׳')+
+   `<label>רמת העברית<select data-f="level">${['מתחילים: מבינים מעט','בינוני: עונים במשפטים קצרים','טוב: מדברים בקלות'].map(x=>`<option${f.level===x?' selected':''}>${x}</option>`).join('')}</select></label>`+
+   inp('topics','נושאים לשיחה','הנושאים מהשיעורים שלכם')+inp('say','מה התלמיד יתרגל לומר בקול?','מילים, צירופים או משפטים')+inp('success','איך יודעים שהצליח?','מה התלמיד יודע להגיד בסוף?')
+  :idea('הרעיון שלי למשחק הוא:','במשפט אחד: מה התלמידים עושים במשחק?')+inp('how','איך משחקים?','מה רואים במסך ועל מה לוחצים?')+inp('grade','כיתה ורמת עברית','למשל: כיתה ג׳, מתחילים')+
+   inp('words','מילים ומשפטים שיגידו בקול','מהנושא שאתם לומדים')+inp('success','איך יודעים שהצליחו?','מה קורה כשהתשובה נכונה?');
+ return `<div class="form spec" data-kind="${kind}" style="flex:0 0 600px">${fields}</div>
   <div class="pbox"><div class="ph"><b>${kind==='bot'?'ההוראות לבוט':'הבקשה למשחק'}</b><span class="sp"></span><button class="copy" type="button" data-act="copyPrompt">העתקה</button></div><pre id="prompt"></pre></div>`}
 function formRead(){const box=document.querySelector('.form');if(!box)return null;const f={};box.querySelectorAll('[data-f]').forEach(x=>f[x.dataset.f]=x.value.trim());lsSet('l6form-'+box.dataset.kind,JSON.stringify(f));return {kind:box.dataset.kind,f}}
 function formUpdate(){const r=formRead();if(!r)return;$('prompt').textContent=r.kind==='bot'?botPrompt(r.f):gamePrompt(r.f)}
@@ -314,6 +332,7 @@ function submitHTML(){const me=JSON.parse(lsGet('l6me','{}'));return `<h2>מגי
    <label>שם מלא<input id="sName" value="${esc(me.name||'')}" placeholder="השם שלך"></label>
    <label>המסלול<select id="sTrack"><option value="bot"${S.track==='bot'?' selected':''}>${TRACK_NAME.bot}</option><option value="game"${S.track==='game'?' selected':''}>${TRACK_NAME.game}</option></select></label>
    <label>הקישור<input id="sLink" dir="ltr" placeholder="מדביקים כאן (Ctrl+V)"></label>
+   <label style="flex:1;min-height:0">האפיון שלי<textarea id="sSpec" style="flex:1;min-height:0;resize:none;font-size:18px;line-height:1.4" placeholder="מדביקים כאן את האפיון">${esc(specText(S.track==='game'?'game':'bot'))}</textarea></label>
    <div class="nav" style="margin-top:auto"><button class="btn back" type="button" data-act="backFromSubmit">&rarr; חזרה</button><span class="sp"></span><button class="btn go" type="button" data-act="send">הגשה &larr;</button></div>
    <div class="msg" id="sMsg"></div>
   </div>
@@ -344,7 +363,7 @@ function autoVoice(){if(autoDone||S.screen!=='hello')return;autoDone=true;const 
 ['play','pause','ended'].forEach(ev=>document.getElementById('hello').addEventListener(ev,voiceIcon));
 function after(){if(document.querySelector('.form[data-kind]'))formUpdate();if(S.screen==='hello'){voiceIcon();autoVoice()}}
 document.addEventListener('input',e=>{if(e.target.closest('.form[data-kind]'))formUpdate()});
-document.addEventListener('change',e=>{if(e.target.closest('.form[data-kind]'))formUpdate();if(e.target.id==='rvFilter')reviewDraw()});
+document.addEventListener('change',e=>{if(e.target.closest('.form[data-kind]'))formUpdate();if(e.target.id==='rvFilter')reviewDraw();if(e.target.id==='sTrack'){const t=$('sSpec');if(t)t.value=specText(e.target.value)}});
 function copyText(t,b){const ok=()=>{b.textContent='הועתק ✓';b.classList.add('ok');setTimeout(()=>{b.textContent='העתקה';b.classList.remove('ok')},2200)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok).catch(()=>prompt('מעתיקים:',t));else prompt('מעתיקים:',t)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act],[data-copy]');if(!b)return;const a=b.dataset.act;
  if(b.dataset.copy){copyText(b.dataset.copy,b);return}
@@ -368,9 +387,10 @@ $('zoom').addEventListener('click',()=>$('zoom').classList.remove('on'));
 function send(b){const name=$('sName').value.trim(),link=$('sLink').value.trim(),ans=[...document.querySelectorAll('[data-rq]')].map(t=>t.value.trim()),ref=ans.map((a,k)=>a?(k+1)+'. '+REFQ[k]+'\n'+a:'').filter(Boolean).join('\n\n'),track=$('sTrack').value,msg=$('sMsg');
  if(!name){msg.textContent='כותבים את השם.';$('sName').focus();return}
  if(!/^https?:\/\/\S+$/i.test(link)){msg.textContent='מדביקים קישור שמתחיל ב-https://';$('sLink').focus();return}
+ const spec=$('sSpec').value.trim();if(spec.length<10){msg.textContent='מדביקים את האפיון.';$('sSpec').focus();return}
  const miss=ans.findIndex(a=>a.length<2);if(miss>=0){msg.textContent='עונים על כל השאלות. אפשר בקצרה.';document.querySelector('[data-rq="'+miss+'"]').focus();return}
  lsSet('l6me',JSON.stringify({name}));msg.style.color='var(--deep)';msg.textContent='שולחים...';b.disabled=true;
- post({action:'padAdd',post:{name,title:TRACK_NAME[track],text:ref,link,shelf:track}}).then(()=>go('done')).catch(err=>{msg.style.color='';msg.textContent='לא נשלח. נסו שוב. ('+err.message+')';b.disabled=false})}
+ post({action:'padAdd',post:{name,title:TRACK_NAME[track],text:'האפיון:\n'+spec+'\n\n'+ref,link,shelf:track}}).then(()=>go('done')).catch(err=>{msg.style.color='';msg.textContent='לא נשלח. נסו שוב. ('+err.message+')';b.disabled=false})}
 
 function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);$('stage').style.zoom=s}
 addEventListener('resize',fit);fit();draw();
