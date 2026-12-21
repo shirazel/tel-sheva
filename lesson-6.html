@@ -306,7 +306,7 @@ function stepHTML(){const L=STEPS[S.track],st=L[S.i],n=L.length;
  return `<div class="tag"><b>${TRACK_NAME[S.track]}</b>שלב ${S.i+1} מתוך ${n}<span class="dots">${dots}</span></div>
   <h2>${st.t}</h2><p class="say">${st.say}</p>
   <div class="body">${main}${side?`<div class="side">${side}</div>`:''}</div>
-  <div class="nav"><button class="btn back" type="button" data-act="prev">&rarr; הקודם</button><span class="sp"></span>
+  <div class="nav"><button class="btn back" type="button" data-act="prev">&rarr; הקודם</button><button class="btn back" type="button" data-act="toChoose">לבחירת מסלול</button><span class="sp"></span>
    <button class="btn go" type="button" data-act="${st.last?'toSubmit':'next'}">${st.last?'להגשה':'הבא'} &larr;</button></div>`}
 
 const REFQ=['מה בניתי, ולאיזו כיתה?','איך אשתמש בזה בשיעור?','מה היה קל? מה היה קשה?','איך היה לי ללמוד לבד, בלי זום?'];
