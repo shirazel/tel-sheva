@@ -239,7 +239,7 @@ const ASK={bot:`אני מורה לעברית מדוברת לתלמידים דו�
 
 /* ===== השלבים ===== */
 const PRE=k=>[
- {ask:k,t:'אפיון: שיחה עם Gemini',say:'לוחצים <b>העתקה</b>, ואז <b>לפתיחת Gemini</b>. מדביקים ושולחים. <b>עונים על השאלות</b> של Gemini.',open:[GEMINI,'לפתיחת Gemini']},
+ {ask:k,t:'אפיון: שיחה רגילה עם Gemini',say:'פותחים את Gemini <b>במצב שיחה רגיל</b>, בלי Canvas. מעתיקים את <b>פרומפט האפיון</b>, מדביקים ושולחים. <b>עונים על השאלות</b> של Gemini.'},
  {paste:1,t:'מדביקים כאן את האפיון',say:'ב-Gemini מעתיקים את <b>סיכום האפיון</b> ומדביקים כאן (<b>Ctrl+V</b>).'},
  {img:'plus.jpg',t:'עכשיו פותחים Canvas',say:'חוזרים <b>לאותה שיחה</b> ב-Gemini. לוחצים על <b>+</b>.'},
  {img:'canvas.jpg',t:'בוחרים Canvas',say:'לוחצים על <b>כלים נוספים</b>, ואז על <b>Canvas</b>.'},
@@ -306,7 +306,7 @@ function stepHTML(){const L=STEPS[S.track],st=L[S.i],n=L.length;
  if(st.fix)side+=`<div class="fix"><b>משהו לא טוב? כותבים ל-Gemini:</b><p>${esc(st.fix)}</p><button class="copy" type="button" data-copy="${esc(st.fix)}">העתקה</button></div>`;
  if(st.open)side+=`<a class="btn open" href="${st.open[0]}" target="_blank" rel="noopener">${st.open[1]}</a><div class="note">נפתח חלון חדש. <b>העמוד הזה נשאר פתוח.</b> חוזרים אליו אחרי כל שלב.</div>`;
  let main='';
- if(st.ask)main=`<div class="pbox"><div class="ph"><b>הבקשה לאפיון</b><span class="sp"></span><button class="copy" type="button" data-copy="${esc(ASK[st.ask])}">העתקה</button></div><pre>${esc(ASK[st.ask])}</pre></div>`;
+ if(st.ask)main=`<div class="pbox"><div class="ph"><b>פרומפט האפיון</b><span class="sp"></span><button class="copy" type="button" data-copy="${esc(ASK[st.ask])}">העתקה</button></div><pre>${esc(ASK[st.ask])}</pre></div>`;
  else if(st.paste)main=`<div class="pbox"><div class="ph"><b>האפיון שלי</b></div><textarea id="pasteSpec" class="paste" placeholder="מדביקים כאן את סיכום האפיון (Ctrl+V)">${esc(specText(S.track))}</textarea><div class="msg" id="pasteMsg"></div></div>`;
  else if(st.build){const t=(st.build==='bot'?botPrompt:gamePrompt)(specText(S.track));main=`<div class="pbox"><div class="ph"><b>${st.build==='bot'?'ההוראות לבוט':'הבקשה למשחק'}</b><span class="sp"></span><button class="copy" type="button" data-copy="${esc(t)}">העתקה</button></div><pre>${esc(t)}</pre></div>`}
  else if(v)main=`<div class="shot"><iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:14px" src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0${v.start?'&start='+v.start:''}${v.end?'&end='+v.end:''}" allowfullscreen></iframe></div>`;
