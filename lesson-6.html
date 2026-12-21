@@ -62,6 +62,8 @@ button{font-family:inherit}
 .mute{width:58px;height:58px;border-radius:50%;border:3px solid var(--yellow);background:#FFF4D6;display:inline-grid;place-items:center;cursor:pointer;padding:0;flex:0 0 auto}
 .mute svg{width:30px;height:30px}
 .mute.playing{animation:pulse 1.6s ease-in-out infinite}
+.btn.blink{animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{transform:scale(1.07);box-shadow:0 0 0 10px rgba(255,200,61,.55)}}
 @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,200,61,.35)}}
 /* בחירת מסלול */
 .tracks{display:grid;grid-template-columns:1fr 1fr;gap:28px;flex:1;min-height:0;margin-top:8px}
@@ -282,11 +284,11 @@ function chooseHTML(){return `<h2>יש לכם שתי אפשרויות לבחיר
  <div class="tracks">
   <div class="trk">${ICBOT}<h3>מסלול 1: בוט לשיחה</h3><div class="for">מתאים לשיעור פרטני ולתיכון</div><p>התלמיד מדבר עם בוט בעברית. הבוט שואל, מקשיב ועוזר.</p><a class="btn ex" href="${EXBOT}" target="_blank" rel="noopener" style="align-self:flex-start">▶ בוט לדוגמה</a>
    <div class="fit"><span>התלמיד צריך חשבון גוגל</span></div><span class="sp"></span>
-   <div class="row"><button class="btn go" type="button" data-act="pick" data-t="bot">אני בוחר בבוט &larr;</button></div></div>
+   <div class="row"><button class="btn go blink" type="button" data-act="pick" data-t="bot">אני בוחר בבוט &larr;</button></div></div>
   <div class="mid"><img src="${IMG}both-brand.jpg" alt=""></div>
   <div class="trk g">${ICGAME}<h3>מסלול 2: משחק לכיתה</h3><div class="for">מתאים לכל גיל, לכל הכיתה</div><p>משחק באתר. התלמידים משחקים ואומרים את התשובות בקול.</p>
    <div class="fit"><span>לא צריך חשבון. רק קישור</span></div><span class="sp"></span>
-   <div class="row"><button class="btn go" type="button" data-act="pick" data-t="game" style="background:#6FB12A">אני בוחר במשחק &larr;</button></div></div>
+   <div class="row"><button class="btn go blink" type="button" data-act="pick" data-t="game" style="background:#6FB12A">אני בוחר במשחק &larr;</button></div></div>
  </div>
  <div class="nav"><button class="btn back" type="button" data-act="toHello">&rarr; חזרה</button></div>`}
 
