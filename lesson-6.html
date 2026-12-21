@@ -59,6 +59,10 @@ button{font-family:inherit}
 .hello .row{display:flex;gap:14px;align-items:center;margin-top:10px}
 .voice{display:inline-flex;align-items:center;gap:10px;font:700 22px Heebo,sans-serif;background:#FFF4D6;color:var(--ink);border:3px solid var(--yellow);border-radius:999px;padding:7px 22px;cursor:pointer}
 .voice svg{width:26px;height:26px}
+.mute{width:58px;height:58px;border-radius:50%;border:3px solid var(--yellow);background:#FFF4D6;display:inline-grid;place-items:center;cursor:pointer;padding:0;flex:0 0 auto}
+.mute svg{width:30px;height:30px}
+.mute.playing{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,200,61,.35)}}
 /* בחירת מסלול */
 .tracks{display:grid;grid-template-columns:1fr 1fr;gap:28px;flex:1;min-height:0;margin-top:8px}
 .wb.choose{left:40px}
@@ -148,7 +152,7 @@ button{font-family:inherit}
   <div id="zoom"><img alt=""></div>
   <div class="sig">© שירה רוט זליקוביץ · הוראה יצירתית עם AI · <a href="https://wa.me/972523930628" target="_blank" rel="noopener">ווטסאפ</a> · <a href="https://www.lomdot.org/" target="_blank" rel="noopener">להזמנת סדנאות בינה מלאכותית</a></div>
 </div></div>
-<audio id="hello" src="assets/lesson6/hello.mp3" preload="none"></audio>
+<audio id="hello" src="assets/lesson6/hello.mp3" preload="auto"></audio>
 
 <script>
 /* ===== הגדרות ===== */
@@ -238,6 +242,7 @@ const $=id=>document.getElementById(id);
 const FIG=`<img class="figure" src="${IMG}point-brand.jpg" alt="">`;
 const ICBOT='<svg class="ic" viewBox="0 0 64 64"><path d="M6 10a6 6 0 0 1 6-6h26a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H20l-9 8v-8a6 6 0 0 1-5-6z" fill="#2BA3C6"/><circle cx="16" cy="17" r="2.6" fill="#fff"/><circle cx="25" cy="17" r="2.6" fill="#fff"/><circle cx="34" cy="17" r="2.6" fill="#fff"/><path d="M58 32a6 6 0 0 0-6-6H30a6 6 0 0 0-6 6v12a6 6 0 0 0 6 6h14l9 8v-8a6 6 0 0 0 5-6z" fill="#FFC83D"/><path d="M32 38h18M32 44h11" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>';
 const ICGAME='<svg class="ic" viewBox="0 0 64 64"><path d="M14 20h36a10 10 0 0 1 10 10l2 16a7 7 0 0 1-12 5l-6-7H20l-6 7a7 7 0 0 1-12-5l2-16a10 10 0 0 1 10-10z" fill="#A9DC5C"/><path d="M18 28v10M13 33h10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="44" cy="30" r="3" fill="#FA7548"/><circle cx="50" cy="36" r="3" fill="#2BA3C6"/></svg>';
+const MUTED='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2F3437"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="#E2553D" stroke-width="2.2" stroke-linecap="round"/></svg>';
 const SPK='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2F3437"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#2F3437" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 
 function go(screen,extra){Object.assign(S,{screen},extra||{});save();draw()}
@@ -254,7 +259,7 @@ function draw(){const el=$('screen');const a=$('hello');if(a&&!a.paused)a.pause(
 function helloHTML(){return `<div class="hello"><img src="${IMG}hello-brand.jpg" alt="">
  <div class="on-board"><h2>שלום! הגעתן למשימה בלמידה עצמית</h2>
   <ul><li>היום אין זום. לומדים לבד, בקצב שלכן.</li><li>בונים כלי אחד לתלמידים: בוט או משחק.</li><li>בכל שלב: הסבר קצר ותמונה.</li><li>בסוף: מגישים קישור וכמה מילים.</li></ul>
-  <div class="row"><button class="voice" type="button" data-act="voice">${SPK}<span>שירה מסבירה</span></button><button class="btn go" type="button" data-act="toChoose">לעמוד הבא &larr;</button></div>
+  <div class="row"><button class="mute" id="muteBtn" type="button" data-act="voice" title="השתקה" aria-label="השתקה">${MUTED}</button><button class="btn go" type="button" data-act="toChoose">לעמוד הבא &larr;</button></div>
  </div></div>`}
 
 function chooseHTML(){return `<h2>יש לכם שתי אפשרויות לבחירה</h2>
@@ -329,13 +334,18 @@ function reviewDraw(){if(!RV)return;const flt=$('rvFilter').value;const ps=(RV.p
   <div class="fb">${cs.map(c=>`<div class="c"><b>${esc(c.name)}:</b> ${esc(c.text)}</div>`).join('')}<textarea placeholder="משוב למורה"></textarea><button type="button" data-act="fb" data-id="${esc(p.id)}">שליחת משוב</button></div></div>`}).join('')||'<p class="say">עוד אין הגשות.</p>'}
 
 /* ===== אירועים ===== */
-function after(){if(document.querySelector('.form[data-kind]'))formUpdate()}
+function voiceIcon(){const b=$('muteBtn'),a=$('hello');if(!b)return;const on=!a.paused;b.innerHTML=on?SPK:MUTED;b.classList.toggle('playing',on);b.title=on?'השתקה':'השמעה';b.setAttribute('aria-label',b.title)}
+let autoDone=false;
+function autoVoice(){if(autoDone||S.screen!=='hello')return;autoDone=true;const a=$('hello');a.currentTime=0;
+ a.play().then(voiceIcon).catch(()=>{const go1=e=>{if(e.target.closest('[data-act]'))return;document.removeEventListener('pointerdown',go1,true);if(S.screen==='hello')a.play().then(voiceIcon).catch(()=>{})};document.addEventListener('pointerdown',go1,true)})}
+['play','pause','ended'].forEach(ev=>document.getElementById('hello').addEventListener(ev,voiceIcon));
+function after(){if(document.querySelector('.form[data-kind]'))formUpdate();if(S.screen==='hello'){voiceIcon();autoVoice()}}
 document.addEventListener('input',e=>{if(e.target.closest('.form[data-kind]'))formUpdate()});
 document.addEventListener('change',e=>{if(e.target.closest('.form[data-kind]'))formUpdate();if(e.target.id==='rvFilter')reviewDraw()});
 function copyText(t,b){const ok=()=>{b.textContent='הועתק ✓';b.classList.add('ok');setTimeout(()=>{b.textContent='העתקה';b.classList.remove('ok')},2200)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok).catch(()=>prompt('מעתיקים:',t));else prompt('מעתיקים:',t)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act],[data-copy]');if(!b)return;const a=b.dataset.act;
  if(b.dataset.copy){copyText(b.dataset.copy,b);return}
- if(a==='voice'){const au=$('hello');au.paused?au.play():au.pause();return}
+ if(a==='voice'){const au=$('hello');autoDone=true;if(au.paused){if(au.ended)au.currentTime=0;au.play()}else au.pause();return}
  if(a==='toChoose')return go('choose');
  if(a==='toHello')return go('hello');
  if(a==='pick')return go('step',{track:b.dataset.t,i:0});
