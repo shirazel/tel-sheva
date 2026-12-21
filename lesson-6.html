@@ -91,6 +91,11 @@ button{font-family:inherit}
 .form{display:flex;flex-direction:column;gap:12px}
 .form label{display:flex;flex-direction:column;gap:4px;font-size:22px;font-weight:700;color:var(--deep)}
 .form input,.form select,.form textarea{font:500 23px Heebo,sans-serif;border:3px solid var(--line);border-radius:14px;padding:8px 14px;color:var(--ink);background:#fff}
+.bigsteps{flex:0 0 520px;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;justify-content:space-around;gap:10px}
+.bigsteps li{display:flex;align-items:center;gap:18px;background:#fff;border:3px solid var(--line);border-radius:20px;padding:12px 18px}
+.bigsteps i{font-style:normal;flex:0 0 58px;height:58px;border-radius:50%;background:var(--teal);color:#fff;font:800 32px Heebo,sans-serif;display:grid;place-items:center}
+.bigsteps div{font-size:28px;font-weight:800;color:var(--deep);line-height:1.25}
+.bigsteps span{display:block;font-size:21px;font-weight:500;color:var(--ink)}
 .pbox .paste{flex:1;min-height:0;resize:none;font:500 20px/1.5 Heebo,sans-serif;border:3px solid var(--line);border-radius:14px;padding:10px 14px;color:var(--ink);background:#fff}.pbox .paste:focus{outline:none;border-color:var(--teal)}
 .form.spec{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;align-content:start}.form.spec label:first-child{grid-column:1/-1}.form.spec label{font-size:19px;gap:2px}.form.spec input,.form.spec select,.form.spec textarea{font-size:19px;padding:5px 12px;border-width:2px}.form.spec textarea{resize:none;line-height:1.35}
 .form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--teal)}
@@ -239,7 +244,7 @@ const ASK={bot:`אני מורה לעברית מדוברת לתלמידים דו�
 
 /* ===== השלבים ===== */
 const PRE=k=>[
- {ask:k,t:'אפיון: שיחה רגילה עם Gemini',say:'פותחים את Gemini <b>במצב שיחה רגיל</b>, בלי Canvas. מעתיקים את <b>פרומפט האפיון</b>, מדביקים ושולחים. <b>עונים על השאלות</b> של Gemini.'},
+ {ask:k,t:'אפיון: שיחה רגילה עם Gemini',say:''},
  {paste:1,t:'מדביקים כאן את האפיון',say:'ב-Gemini מעתיקים את <b>סיכום האפיון</b> ומדביקים כאן (<b>Ctrl+V</b>).'},
  {img:'plus.jpg',t:'עכשיו פותחים Canvas',say:'חוזרים <b>לאותה שיחה</b> ב-Gemini. לוחצים על <b>+</b>.'},
  {img:'canvas.jpg',t:'בוחרים Canvas',say:'לוחצים על <b>כלים נוספים</b>, ואז על <b>Canvas</b>.'},
@@ -306,7 +311,7 @@ function stepHTML(){const L=STEPS[S.track],st=L[S.i],n=L.length;
  if(st.fix)side+=`<div class="fix"><b>משהו לא טוב? כותבים ל-Gemini:</b><p>${esc(st.fix)}</p><button class="copy" type="button" data-copy="${esc(st.fix)}">העתקה</button></div>`;
  if(st.open)side+=`<a class="btn open" href="${st.open[0]}" target="_blank" rel="noopener">${st.open[1]}</a><div class="note">נפתח חלון חדש. <b>העמוד הזה נשאר פתוח.</b> חוזרים אליו אחרי כל שלב.</div>`;
  let main='';
- if(st.ask)main=`<div class="pbox"><div class="ph"><b>פרומפט האפיון</b><span class="sp"></span><button class="copy" type="button" data-copy="${esc(ASK[st.ask])}">העתקה</button></div><pre>${esc(ASK[st.ask])}</pre></div>`;
+ if(st.ask)main=`<ol class="bigsteps"><li><i>1</i><div>פותחים את <b>Gemini</b><span>במצב שיחה רגיל, <b>בלי Canvas</b></span></div></li><li><i>2</i><div>לוחצים <b>העתקה</b><span>מעתיקים את פרומפט האפיון ←</span></div></li><li><i>3</i><div>מדביקים ב-Gemini ושולחים<span>מדביקים עם <b>Ctrl+V</b>, ולוחצים על החץ</span></div></li><li><i>4</i><div>עונים על השאלות<span>Gemini שואל שאלה אחת בכל פעם</span></div></li></ol><div class="pbox"><div class="ph"><b>פרומפט האפיון</b><span class="sp"></span><button class="copy" type="button" data-copy="${esc(ASK[st.ask])}">העתקה</button></div><pre>${esc(ASK[st.ask])}</pre></div>`;
  else if(st.paste)main=`<div class="pbox"><div class="ph"><b>האפיון שלי</b></div><textarea id="pasteSpec" class="paste" placeholder="מדביקים כאן את סיכום האפיון (Ctrl+V)">${esc(specText(S.track))}</textarea><div class="msg" id="pasteMsg"></div></div>`;
  else if(st.build){const t=(st.build==='bot'?botPrompt:gamePrompt)(specText(S.track));main=`<div class="pbox"><div class="ph"><b>${st.build==='bot'?'ההוראות לבוט':'הבקשה למשחק'}</b><span class="sp"></span><button class="copy" type="button" data-copy="${esc(t)}">העתקה</button></div><pre>${esc(t)}</pre></div>`}
  else if(v)main=`<div class="shot"><iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:14px" src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0${v.start?'&start='+v.start:''}${v.end?'&end='+v.end:''}" allowfullscreen></iframe></div>`;
