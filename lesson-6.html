@@ -62,6 +62,9 @@ button{font-family:inherit}
 /* בחירת מסלול */
 .tracks{display:grid;grid-template-columns:1fr 1fr;gap:28px;flex:1;min-height:0;margin-top:8px}
 .wb.choose{left:40px}
+.wb.choose .trk{padding:18px 26px;gap:10px}
+.wb.choose .trk .ic{width:64px;height:64px}
+.wb.choose .nav{margin-top:8px}
 .wb.choose h2{text-align:center;font-size:46px}
 .wb.choose .tracks{grid-template-columns:1fr 300px 1fr;gap:24px}
 .mid{display:flex;align-items:flex-end;justify-content:center;min-height:0}
@@ -71,6 +74,8 @@ button{font-family:inherit}
 .trk.g{border-color:var(--lime);background:#F6FCEC}
 .trk .ic{width:84px;height:84px}
 .trk h3{margin:0;font-size:36px;color:var(--deep)}
+.trk .for{align-self:flex-start;margin-top:-4px;font-size:25px;font-weight:800;color:#fff;background:var(--teal);border-radius:999px;padding:4px 18px}
+.trk.g .for{background:#6FB12A}
 .trk p{margin:0;font-size:25px;line-height:1.45;color:var(--ink)}
 .trk .fit{display:flex;flex-direction:column;gap:6px;font-size:23px;color:var(--ink)}
 .trk .fit span::before{content:'● ';color:var(--teal)}
@@ -152,7 +157,7 @@ const COURSE='תל שבע';
 const API='https://script.google.com/macros/s/AKfycbwTV-gtSFuxsd9QKvwx-xoo2nvxSpTTuzQ_qur375H-b2R9WLRPx2kgahvmGoxr9njU/exec'; // משאבי השתלמויות
 const BOARD='submit-6'; // לוח ההגשות של המטלה
 const GEMINI='https://gemini.google.com/app';
-const EXBOT='https://share.gemini.google/MS7qkOUu5Uho'; // בוט לדוגמה (Canvas)
+const EXBOT='https://share.gemini.google/VyPvK0cWpAQ1'; // בוט לדוגמה (Canvas)
 const IMG='assets/lesson6/';
 /* סרטון הסבר לשלב (לא חובה): VIDS['bot-3']={id:'מזהה יוטיוב',start:120,end:200} */
 const VIDS={};
@@ -164,15 +169,20 @@ const isEditor=()=>!!lsGet('padEditorKey','');
 
 /* ===== הפרומפטים שנבנים מהטופס ===== */
 function botPrompt(f){return `בנה ב-Canvas אפליקציית צ׳אט ללימוד עברית מדוברת, בשם "חבר לשיחה בעברית".
-מסך פשוט ונעים, אותיות גדולות, תיבת כתיבה, כפתור מיקרופון לדיבור, כפתור רמקול שמקריא כל תשובה בקול, וכפתור "סיימתי".
+מסך פשוט ונעים, אותיות גדולות. במרכז המסך: כפתור מיקרופון גדול ובולט לדיבור בקול. מתחתיו תיבת כתיבה קטנה, רק למי שצריך. כל תשובה של הבוט מוקראת בקול אוטומטית, ויש כפתור רמקול לשמוע שוב. כפתור "סיימתי".
 האפליקציה משתמשת בבינה מלאכותית ומתנהגת לפי ההוראות הבאות.
 
 התלמידים: ${f.grade||'___'}. רמת העברית: ${f.level||'___'}.
 נושאים לשיחה: ${f.topics||'משפחה, אוכל, בית ספר, תחביבים'}.
 
-מי אתה: חבר לשיחה שעוזר לתלמידים דוברי ערבית לדבר עברית. המטרה היחידה: שהתלמיד ידבר כמה שיותר.
+מי אתה: חבר לשיחה שעוזר לתלמידים דוברי ערבית לדבר עברית. המטרה היחידה: שהתלמיד ידבר כמה שיותר, בקול.
 
-פתיחה: שאל את התלמיד איך קוראים לו ועל מה הוא רוצה לדבר היום. הצע 3 נושאים פשוטים מתוך הנושאים לשיחה.
+דיבור בקול:
+- בכל תשובה, עודד את התלמיד ללחוץ על המיקרופון ולענות בקול.
+- אם התלמיד כותב במקום לדבר, שבח אותו ובקש בעדינות: "עכשיו נסה להגיד את זה בקול".
+- כשהתלמיד מדבר, תן לו מילה טובה על הדיבור עצמו.
+
+פתיחה: הזמן את התלמיד ללחוץ על המיקרופון ולדבר. שאל איך קוראים לו ועל מה הוא רוצה לדבר היום. הצע 3 נושאים פשוטים מתוך הנושאים לשיחה.
 
 איך לדבר:
 - עברית פשוטה ומדוברת, משפטים קצרים.
@@ -249,12 +259,12 @@ function helloHTML(){return `<div class="hello"><img src="${IMG}hello-brand.jpg"
 
 function chooseHTML(){return `<h2>יש לכם שתי אפשרויות לבחירה</h2>
  <div class="tracks">
-  <div class="trk">${ICBOT}<h3>מסלול 1: בוט לשיחה</h3><p>התלמיד כותב או מדבר עם בוט בעברית. הבוט שואל, מקשיב ועוזר.</p>
-   <div class="fit"><span>מתאים לשיעור פרטני ולתיכון</span><span>התלמיד צריך חשבון גוגל</span></div><span class="sp"></span>
-   <div class="row"><button class="btn go" type="button" data-act="pick" data-t="bot">אני בוחר בבוט &larr;</button><a class="btn ex" href="${EXBOT}" target="_blank" rel="noopener">בוט לדוגמה</a></div></div>
+  <div class="trk">${ICBOT}<h3>מסלול 1: בוט לשיחה</h3><div class="for">מתאים לשיעור פרטני ולתיכון</div><p>התלמיד מדבר עם בוט בעברית. הבוט שואל, מקשיב ועוזר.</p><a class="btn ex" href="${EXBOT}" target="_blank" rel="noopener" style="align-self:flex-start">▶ בוט לדוגמה</a>
+   <div class="fit"><span>התלמיד צריך חשבון גוגל</span></div><span class="sp"></span>
+   <div class="row"><button class="btn go" type="button" data-act="pick" data-t="bot">אני בוחר בבוט &larr;</button></div></div>
   <div class="mid"><img src="${IMG}point-brand.jpg" alt=""></div>
-  <div class="trk g">${ICGAME}<h3>מסלול 2: משחק לכיתה</h3><p>משחק באתר. התלמידים משחקים ואומרים את התשובות בקול.</p>
-   <div class="fit"><span>מתאים לכל גיל, לכל הכיתה</span><span>לא צריך חשבון. רק קישור</span></div><span class="sp"></span>
+  <div class="trk g">${ICGAME}<h3>מסלול 2: משחק לכיתה</h3><div class="for">מתאים לכל גיל, לכל הכיתה</div><p>משחק באתר. התלמידים משחקים ואומרים את התשובות בקול.</p>
+   <div class="fit"><span>לא צריך חשבון. רק קישור</span></div><span class="sp"></span>
    <div class="row"><button class="btn go" type="button" data-act="pick" data-t="game" style="background:#6FB12A">אני בוחר במשחק &larr;</button></div></div>
  </div>
  <div class="nav"><button class="btn back" type="button" data-act="toHello">&rarr; חזרה</button></div>`}
