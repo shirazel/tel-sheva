@@ -116,7 +116,8 @@ button{font-family:inherit}
 .sub .col{display:flex;flex-direction:column;gap:12px;min-height:0}
 .sub .rq{flex:1;min-height:0;display:flex;flex-direction:column;gap:4px}
 .sub .rq b{font-size:19px;color:var(--ink);background:#FFFBEA;border-radius:10px;padding:3px 12px;align-self:flex-start}
-.sub .rq textarea{font-size:19px;padding:6px 12px}
+.sub .rq textarea{font-size:19px;padding:6px 12px;flex:1;min-height:0;height:auto}
+.sub .col:has(.rq){gap:8px}
 .msg{font-size:22px;font-weight:700;color:var(--red)}
 .done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
 .done .big{font-size:70px}
