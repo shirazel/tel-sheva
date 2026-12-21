@@ -156,7 +156,7 @@ button{font-family:inherit}
   <div id="zoom"><img alt=""></div>
   <div class="sig">© שירה רוט זליקוביץ · הוראה יצירתית עם AI · <a href="https://wa.me/972523930628" target="_blank" rel="noopener">ווטסאפ</a> · <a href="https://www.lomdot.org/" target="_blank" rel="noopener">להזמנת סדנאות בינה מלאכותית</a></div>
 </div></div>
-<audio id="hello" src="assets/lesson6/hello.mp3" preload="auto"></audio>
+<audio id="hello" src="assets/lesson6/hello-all.mp3" preload="auto"></audio>
 
 <script>
 /* ===== הגדרות ===== */
@@ -278,8 +278,8 @@ function draw(){const el=$('screen');const a=$('hello');if(a&&!a.paused)a.pause(
  after()}
 
 function helloHTML(){return `<div class="hello"><img src="${IMG}hello-brand.jpg" alt="">
- <div class="on-board"><h2>שלום! הגעתן למשימה בלמידה עצמית</h2>
-  <ul><li>היום אין זום. לומדים לבד, בקצב שלכן.</li><li>בונים כלי אחד לתלמידים: בוט או משחק.</li><li>בכל שלב: הסבר קצר ותמונה.</li><li>בסוף: מגישים קישור וכמה מילים.</li></ul>
+ <div class="on-board"><h2>שלום! הגעתם למשימה בלמידה עצמית</h2>
+  <ul><li>היום אין זום. לומדים לבד, בקצב שלכם.</li><li>בונים כלי אחד לתלמידים: בוט או משחק.</li><li>בכל שלב: הסבר קצר ותמונה.</li><li>בסוף: מגישים קישור וכמה מילים.</li></ul>
   <div class="row"><button class="mute" id="muteBtn" type="button" data-act="voice" title="השתקה" aria-label="השתקה">${MUTED}</button><button class="btn go" type="button" data-act="toChoose">לעמוד הבא &larr;</button></div>
  </div></div>`}
 
@@ -340,7 +340,7 @@ function submitHTML(){const me=JSON.parse(lsGet('l6me','{}'));return `<h2>מגי
    ${REFQ.map((q,k)=>`<div class="rq"><b>${k+1}. ${q}</b><textarea data-rq="${k}" placeholder="כותבים כאן"></textarea></div>`).join('')}</div>
  </div>`}
 
-function doneHTML(){return `<div class="done"><div class="big">🎉</div><h2>הגשתן! כל הכבוד</h2><p class="say">שירה תעבור על ההגשה ותכתוב משוב.<br>נתראה במפגש הבא.</p>
+function doneHTML(){return `<div class="done"><div class="big">🎉</div><h2>הגשתם! כל הכבוד</h2><p class="say">שירה תעבור על ההגשה ותכתוב משוב.<br>נתראה במפגש הבא.</p>
  <div class="nav"><button class="btn back" type="button" data-act="again">להגשה נוספת</button><a class="btn go" href="index.html">לעמוד הבית</a></div></div>`}
 
 /* ===== תצוגת בדיקה למנחה (?review) ===== */
